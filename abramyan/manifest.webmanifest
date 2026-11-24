@@ -1,0 +1,15 @@
+{
+  "id": "./index.html",
+  "name": "ABRAMYAN HR GROUP — система управления (демо)",
+  "short_name": "ABRAMYAN HR",
+  "description": "Клиенты и вакансии, воронка кандидатов, загрузка рекрутеров, кадровые документы, статус оплат и отчёт за месяц. Демо — данные для примера.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f5f6",
+  "theme_color": "#2b1022",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

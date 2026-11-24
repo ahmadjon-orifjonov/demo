@@ -1,0 +1,1535 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b1022">
+<meta name="description" content="ABRAMYAN HR GROUP: демо системы управления — клиенты и вакансии, воронка кандидатов, загрузка рекрутеров, кадровые документы, статус оплат (аванс и остаток), отчёт за месяц. Данные для примера.">
+<title>ABRAMYAN HR GROUP — система управления (демо)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Shrift: Golos Text (SIL OFL 1.1), fonts papkasidan. */
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/golos-text-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/golos-text-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/golos-text-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/golos-text-cyrillic-ext-wght-normal.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+:root{
+	--blue:#7a2150;--blue2:#5e1940;--bluet:#f6e7ee;--sky:#d58bb0;--acc:#c7922f;
+	--night:#2b1022;--night2:#431a35;--ink:#23151d;--tx2:#4a3a43;--muted:#6e5a65;
+	--bg:#f8f5f6;--card:#fff;--line:#e8dce2;--line2:#f2eaee;
+	--grn:#17764a;--grnt:#e2f3ea;--amb:#925600;--ambt:#fcf1dc;--red:#b3261e;--redt:#fbe9e7;--vio:#5b3ea6;--viot:#eee9fa;
+	--r:10px;--r2:14px;--sh:0 1px 2px rgba(43,16,34,.06),0 1px 1px rgba(43,16,34,.04);--elev:0 12px 32px rgba(43,16,34,.22);
+	--font:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+	--yon:236px;--tepa:52px;--past:62px;--nam:26px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Namuna tasmasi */
+.namuna{position:fixed;top:0;left:0;right:0;height:var(--nam);z-index:60;background:var(--ambt);color:var(--amb);font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;border-bottom:1px solid #f0dcb4;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Kirish */
+.kirish{min-height:100vh;padding:calc(var(--nam) + 28px) 16px 32px;display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,var(--night) 0,var(--night2) 300px,var(--bg) 300px)}
+.kirish .belgi{color:#fff;text-align:center;margin-bottom:22px}
+.belgi b{display:block;font-size:26px;font-weight:800;letter-spacing:.02em}
+.belgi span{display:block;color:#e6c9d7;font-size:14px;margin-top:2px}
+.kirish .quti{width:100%;max-width:460px;background:var(--card);border-radius:var(--r2);box-shadow:var(--elev);padding:22px 20px}
+.kirish h1{font-size:19px;font-weight:700;margin-bottom:4px}
+.kirish .izoh{color:var(--muted);font-size:14px;margin-bottom:16px}
+.rollar{display:grid;gap:10px}
+.rol{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;min-height:64px}
+.rol:hover{border-color:var(--blue);background:#fbf6f8}
+.rol .dum{width:42px;height:42px;border-radius:10px;background:var(--bluet);color:var(--blue);display:grid;place-items:center;flex:none}
+.rol .n{font-weight:650;display:block}
+.rol .d{color:var(--muted);font-size:13px;display:block}
+.rol .pin-t{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.pinq{display:grid;gap:12px}
+.pinq input{font-size:26px;letter-spacing:.5em;text-align:center;padding:10px 8px 10px calc(8px + .5em);height:56px}
+.xato{color:var(--red);font-size:13.5px;min-height:20px}
+.kirish .ost{margin-top:18px;text-align:center;color:var(--muted);font-size:13px;max-width:460px}
+.til{display:inline-flex;border:1px solid rgba(255,255,255,.28);border-radius:999px;overflow:hidden;margin:0 auto 18px}
+.til button{background:transparent;border:0;color:#f0dbe5;padding:7px 14px;font-size:13.5px;font-weight:600;min-height:36px}
+.til button[aria-pressed=true]{background:#fff;color:var(--night)}
+
+/* Qobiq */
+.yon{position:fixed;top:var(--nam);left:0;bottom:0;width:var(--yon);background:var(--night);color:#e3cfd9;display:flex;flex-direction:column;padding:16px 12px;z-index:40}
+.yon .belgi{text-align:left;padding:4px 8px 16px}
+.yon .belgi b{font-size:19px;color:#fff}
+.yon .belgi span{font-size:12.5px}
+.yon nav{display:grid;gap:2px}
+.yon nav a{display:flex;align-items:center;gap:11px;color:#e3cfd9;padding:10px 10px;border-radius:8px;font-weight:550;font-size:14.5px}
+.yon nav a:hover{background:rgba(255,255,255,.07);text-decoration:none}
+.yon nav a[aria-current=page]{background:var(--blue);color:#fff}
+.yon nav a .son{margin-left:auto;background:#fff;color:var(--night);border-radius:999px;font-size:12px;font-weight:700;padding:1px 7px}
+.yon .oxir{margin-top:auto;display:grid;gap:10px;padding:8px}
+.yon .kim{font-size:13.5px;line-height:1.3}
+.yon .kim b{display:block;color:#fff;font-size:14.5px}
+.yon .til{margin:0;justify-self:start}
+.yon .chiq{display:flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(255,255,255,.2);color:#e3cfd9;border-radius:8px;padding:8px 10px;font-size:14px}
+.tepa,.past{display:none}
+.sahifa{margin-left:var(--yon);padding:calc(var(--nam) + 22px) 28px 48px;max-width:1280px}
+.bosh{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.bosh h1{font-size:24px;font-weight:750;line-height:1.2}
+.bosh .ost{color:var(--muted);font-size:14px;margin-top:2px}
+.bosh .ong{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.orqa{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin-bottom:10px;min-height:32px}
+
+/* Tugma */
+.t{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14.5px;color:var(--ink);white-space:nowrap}
+.t:hover{border-color:#d9bccb;text-decoration:none}
+.t.a{background:var(--blue);border-color:var(--blue);color:#fff}
+.t.a:hover{background:var(--blue2)}
+.t.x{color:var(--red)}
+.t.k{min-height:34px;padding:5px 10px;font-size:13.5px}
+.t.keng{width:100%;min-height:48px;font-size:16px}
+.t[disabled]{opacity:.5;cursor:not-allowed}
+.hav{background:none;border:0;padding:0;color:var(--blue);font-weight:600}
+
+/* Karta */
+.k{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--sh);padding:16px 18px;margin-bottom:16px}
+.k>h2,.k>.kb h2{font-size:16px;font-weight:700}
+.kb{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.kb .ong{margin-left:auto;display:flex;gap:8px;align-items:center}
+.kb .ost{color:var(--muted);font-size:13px;width:100%;margin-top:-6px}
+.qator2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.qator2>.k{margin-bottom:0}
+.qator2{margin-bottom:16px}
+
+/* KPI */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kp{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--sh);padding:14px 16px;display:block;color:inherit}
+a.kp:hover{border-color:var(--blue);text-decoration:none}
+.kp .y{color:var(--muted);font-size:13px;font-weight:550}
+.kp .q{font-size:25px;font-weight:750;line-height:1.2;margin-top:4px;white-space:nowrap}
+.kp .q small{font-size:14px;font-weight:600;color:var(--tx2)}
+.kp .p{font-size:13px;color:var(--tx2);margin-top:4px}
+.kp .p.yom{color:var(--red);font-weight:600}
+.kp .p.yax{color:var(--grn);font-weight:600}
+
+/* Belgi (badge) */
+.b{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:650;background:var(--line2);color:var(--tx2);white-space:nowrap}
+.b.ko{background:var(--bluet);color:var(--blue)}
+.b.ya{background:var(--grnt);color:var(--grn)}
+.b.sa{background:var(--ambt);color:var(--amb)}
+.b.qi{background:var(--redt);color:var(--red)}
+.b.bi{background:var(--viot);color:var(--vio)}
+
+/* E'tibor ro'yxati */
+.et{display:grid}
+.et a{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-top:1px solid var(--line2);color:inherit}
+.et a:first-child{border-top:0}
+.et a:hover{text-decoration:none;background:#fbf6f8}
+.et .nuq{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;background:var(--ambt);color:var(--amb)}
+.et .nuq.qi{background:var(--redt);color:var(--red)}
+.et .nuq.ko{background:var(--bluet);color:var(--blue)}
+.et .nuq svg{width:17px;height:17px}
+.et b{display:block;font-weight:650;font-size:14.5px}
+.et span{color:var(--tx2);font-size:13.5px}
+.et .uq{margin-left:auto;color:var(--muted);align-self:center}
+
+/* Jadval */
+.jw{overflow-x:auto;margin:0 -4px}
+table.j{width:100%;border-collapse:collapse;font-size:14px}
+.j th{font-size:12.5px;font-weight:650;color:var(--muted);text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.j td{padding:10px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
+.j tr:last-child td{border-bottom:0}
+.j .r{text-align:right;white-space:nowrap}
+.j .kich{color:var(--muted);font-size:13px;display:block}
+.j td b{font-weight:650}
+.j tr.bos{cursor:pointer}
+.j tr.bos:hover td{background:#fbf6f8}
+.j tfoot td{font-weight:700;border-top:1px solid var(--line);border-bottom:0}
+.bosh-yoq{color:var(--muted);padding:18px 4px;text-align:center;font-size:14px}
+
+/* Yorliqlar (tabs) */
+.yor{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px;scrollbar-width:none}
+.yor::-webkit-scrollbar{display:none}
+.yor a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;min-height:38px;font-weight:600;font-size:14px;color:var(--tx2);white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.yor a:hover{text-decoration:none;border-color:#d9bccb}
+.yor a[aria-current=true]{background:var(--night);border-color:var(--night);color:#fff}
+.yor .son{background:var(--line2);color:var(--tx2);border-radius:999px;font-size:12px;padding:0 6px;font-weight:700}
+.yor a[aria-current=true] .son{background:rgba(255,255,255,.2);color:#fff}
+.yor .son.qi{background:var(--red);color:#fff}
+
+/* Ro'yxat kartalari */
+.ry{display:grid;gap:10px}
+.el{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;color:inherit;box-shadow:var(--sh)}
+a.el:hover{border-color:var(--blue);text-decoration:none}
+.el .ust{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.el .id{font-weight:700;font-size:13.5px;color:var(--muted)}
+.el .nom{font-weight:650;font-size:15.5px}
+.el .mat{color:var(--tx2);font-size:14px;margin-top:2px}
+.el .pas{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:8px;font-size:13.5px;color:var(--tx2);align-items:center}
+.el .pas .ong{margin-left:auto;font-weight:700;color:var(--ink);font-size:15px}
+.el.shosh{border-left:4px solid var(--red)}
+.el .amal{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.izl{position:relative;margin-bottom:14px;max-width:420px}
+.izl input{width:100%;padding-left:38px}
+.izl svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
+
+/* Maydon */
+.in,select.in,textarea.in{width:100%;border:1px solid #dcc3cf;background:#fff;border-radius:9px;padding:9px 11px;min-height:42px;font-size:16px}
+textarea.in{min-height:84px;resize:vertical}
+.in:focus{border-color:var(--blue);outline:3px solid var(--bluet)}
+.may{display:grid;gap:5px;margin-bottom:12px}
+.may>span{font-size:13.5px;font-weight:600;color:var(--tx2)}
+.may2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.yord{font-size:13px;color:var(--muted)}
+.tan{display:flex;align-items:center;gap:8px;min-height:40px}
+.tan input{width:20px;height:20px}
+
+/* Bosqichlar */
+.qadam{display:flex;gap:4px;margin:4px 0 2px;overflow-x:auto}
+.qadam span{flex:1;min-width:86px;text-align:center;font-size:12.5px;font-weight:650;padding:7px 6px;background:var(--line2);color:var(--muted);border-radius:6px;white-space:nowrap}
+.qadam span.ot{background:var(--grnt);color:var(--grn)}
+.qadam span.hoz{background:var(--blue);color:#fff}
+
+/* Ta'rif ro'yxati */
+.tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px}
+.tr div>span{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
+.tr div>b{font-weight:600;font-size:15px}
+.jami{display:grid;gap:6px;max-width:340px;margin-left:auto;margin-top:12px;font-size:14.5px}
+.jami div{display:flex;justify-content:space-between;gap:16px}
+.jami .kat{font-weight:750;font-size:16px;border-top:1px solid var(--line);padding-top:6px}
+.eslat{background:var(--ambt);color:#6b4000;border-radius:var(--r);padding:10px 12px;font-size:14px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start}
+.eslat.qi{background:var(--redt);color:#7d1a14}
+.eslat.ko{background:var(--bluet);color:var(--blue2)}
+.eslat svg{margin-top:1px}
+.tarix{display:grid;gap:8px;font-size:13.5px;color:var(--tx2)}
+.tarix div{display:flex;gap:10px}
+.tarix time{color:var(--muted);white-space:nowrap;min-width:78px}
+
+/* Chiziqlar */
+.grafik{display:flex;align-items:flex-end;gap:10px;height:190px;padding-top:8px}
+.grafik .oy{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;min-width:0}
+.grafik .juft{flex:1;display:flex;align-items:flex-end;gap:4px;width:100%;justify-content:center}
+.grafik .juft i{display:block;width:42%;max-width:26px;border-radius:5px 5px 0 0;background:var(--blue);min-height:2px}
+.grafik .juft i.x{background:#cfa9bc}
+.grafik .oy span{font-size:12px;color:var(--muted);white-space:nowrap}
+.grafik .oy.hoz span{color:var(--ink);font-weight:700}
+.afs{display:flex;gap:16px;font-size:13px;color:var(--tx2);margin-top:10px;flex-wrap:wrap}
+.afs i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--blue);margin-right:6px}
+.afs i.x{background:#cfa9bc}
+.gor{display:grid;gap:10px}
+.gor .q{display:grid;grid-template-columns:minmax(110px,34%) 1fr auto;gap:10px;align-items:center;font-size:14px}
+.gor .yol{height:10px;background:var(--line2);border-radius:999px;overflow:hidden}
+.gor .yol i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.gor .yol i.qi{background:var(--red)}.gor .yol i.sa{background:#d9951c}.gor .yol i.ya{background:var(--grn)}
+.gor .q b{white-space:nowrap;font-weight:650}
+.qold{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.qold .yol{width:56px;height:6px;background:var(--line2);border-radius:999px;overflow:hidden}
+.qold .yol i{display:block;height:100%;background:var(--grn)}
+.qold.kam .yol i{background:#d9951c}.qold.yoq .yol i{background:var(--red)}
+.qold.kam b,.qold.yoq b{color:var(--red)}
+
+/* Oyna */
+.parda{position:fixed;inset:0;background:rgba(43,16,34,.5);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+.oyna{background:#fff;border-radius:var(--r2);box-shadow:var(--elev);width:100%;max-width:520px;max-height:calc(100vh - 32px);display:flex;flex-direction:column}
+.oyna header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line2)}
+.oyna header h2{font-size:17px;font-weight:700}
+.oyna header button{margin-left:auto;background:none;border:0;width:40px;height:40px;display:grid;place-items:center;border-radius:8px;color:var(--muted)}
+.oyna .ich{padding:16px 18px;overflow-y:auto}
+.oyna footer{padding:12px 18px;border-top:1px solid var(--line2);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.xabar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:#fff;padding:11px 18px;border-radius:10px;font-size:14.5px;font-weight:550;z-index:90;box-shadow:var(--elev);max-width:calc(100vw - 32px);text-align:center}
+.pastki{color:var(--muted);font-size:13px;margin-top:26px;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}
+
+/* Usta */
+.usta-sal{background:var(--night);color:#fff;border-radius:var(--r2);padding:16px 18px;margin-bottom:16px}
+.usta-sal b{font-size:19px;display:block}
+.usta-sal span{color:#e6c9d7;font-size:14px}
+.yuk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.yuk div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.yuk b{display:block;font-weight:650}
+.yuk span{font-size:13px;color:var(--tx2)}
+
+@media (max-width:1100px){.kpi{grid-template-columns:repeat(2,1fr)}.qator2{grid-template-columns:1fr}}
+@media (max-width:899px){
+	.yon{display:none}
+	.tepa{display:flex;position:fixed;top:var(--nam);left:0;right:0;height:var(--tepa);background:var(--night);color:#fff;align-items:center;gap:10px;padding:0 8px 0 14px;z-index:40}
+	.tepa b{font-size:16px;font-weight:750;white-space:nowrap}
+	.tepa .rolb{font-size:12.5px;color:#e6c9d7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+	.tepa .ong{margin-left:auto;display:flex;align-items:center;gap:2px;flex:none}
+	.tepa .tilb{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;font-size:12.5px;font-weight:650;padding:0 10px;height:32px;white-space:nowrap}
+	.tepa .chiq{background:none;border:0;color:#fff;width:44px;height:44px;display:grid;place-items:center}
+	.past{display:flex;position:fixed;bottom:0;left:0;right:0;height:calc(var(--past) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;border-top:1px solid var(--line);z-index:40}
+	.past a,.past button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:11px;font-weight:600;background:none;border:0;position:relative;padding:0 2px}
+	.past a span,.past button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+	.past a:hover{text-decoration:none}
+	.past a[aria-current=page]{color:var(--blue)}
+	.past .son{position:absolute;top:7px;left:calc(50% + 6px);background:var(--red);color:#fff;border-radius:999px;font-size:10.5px;font-weight:700;padding:0 5px;min-width:16px;text-align:center}
+	.sahifa{margin-left:0;padding:calc(var(--nam) + var(--tepa) + 16px) 14px calc(var(--past) + 28px)}
+	.bosh h1{font-size:21px}
+	.kpi{gap:10px}
+	.kp{padding:12px}
+	.kp .q{font-size:20px}
+	.k{padding:14px}
+	.may2{grid-template-columns:1fr}
+	.parda{align-items:flex-end;padding:0}
+	.oyna{max-width:none;border-radius:16px 16px 0 0;max-height:calc(100vh - 60px)}
+	.oyna footer .t{flex:1}
+	.xabar{bottom:calc(var(--past) + 14px)}
+	/* Jadval -> kartalar */
+	table.j.tel thead{display:none}
+	table.j.tel,table.j.tel tbody,table.j.tel tr,table.j.tel td{display:block;width:100%}
+	table.j.tel tr{padding:10px 0;border-bottom:1px solid var(--line2)}
+	table.j.tel tr:last-child{border-bottom:0}
+	table.j.tel td{border:0;padding:2px 4px;text-align:left}
+	table.j.tel td.r{text-align:left}
+	table.j.tel td[data-y]{display:flex;justify-content:space-between;gap:12px}
+	table.j.tel td[data-y]::before{content:attr(data-y);color:var(--muted);font-size:13px;flex:none}
+	table.j.tel tfoot{display:block}
+	.gor .q{grid-template-columns:1fr auto}
+	.gor .q .yol{grid-column:1/-1;order:3}
+	.grafik{gap:5px}
+}
+@media (max-width:380px){.kp .q{font-size:18px}.kp .q small{font-size:12.5px}}
+@media (prefers-reduced-motion:no-preference){.oyna{animation:kir .16s ease-out}@keyframes kir{from{transform:translateY(12px);opacity:.6}}}
+@media print{.yon,.tepa,.past,.namuna{display:none}.sahifa{margin:0;padding:0}}
+/* Telefon: bosqichlar ikki qatorda, ta'rif ikki ustunda, kichik havolalar bosishga qulay */
+@media (max-width:899px){
+	.qadam{flex-wrap:wrap;overflow:visible}
+	.qadam span{min-width:calc(33.33% - 4px);flex:1 1 auto}
+	.tr{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 14px}
+}
+.pastki .hav,.kirish .ost .hav,.pinq+p .hav{min-height:32px;display:inline-flex;align-items:center}
+.el>a:hover{text-decoration:none}
+@media (max-width:899px){.grafik .oy span{font-size:10.5px;letter-spacing:-.01em}}
+
+/* ===== Wetrade: qo'shimcha bo'laklar ===== */
+/* Marshrut (yuk qayerda) */
+.marsh{display:flex;gap:0;overflow-x:auto;padding:6px 2px 2px;margin:0 -2px}
+.marsh .n{flex:1 1 0;min-width:92px;position:relative;text-align:center;font-size:12.5px;color:var(--muted);padding-top:22px}
+.marsh .n::before{content:"";position:absolute;top:8px;left:0;right:0;height:3px;background:var(--line)}
+.marsh .n:first-child::before{left:50%}.marsh .n:last-child::before{right:50%}
+.marsh .n::after{content:"";position:absolute;top:3px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--line);box-sizing:border-box}
+.marsh .n.ot{color:var(--tx2)}.marsh .n.ot::before{background:var(--blue)}.marsh .n.ot::after{border-color:var(--blue);background:var(--blue)}
+.marsh .n.hoz{color:var(--ink);font-weight:700}.marsh .n.hoz::before{background:linear-gradient(90deg,var(--blue) 50%,var(--line) 50%)}.marsh .n.hoz::after{border-color:var(--blue);width:18px;height:18px;top:1px;left:calc(50% - 9px);box-shadow:0 0 0 4px var(--bluet)}
+.marsh .n:first-child.hoz::before{background:var(--line)}
+.marsh .n:last-child.hoz::before{background:var(--blue)}
+.marsh .n.qi::after{border-color:var(--red);background:var(--red);box-shadow:0 0 0 4px var(--redt)}
+.marsh-q{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);margin-top:8px}
+.marsh-q .yol{flex:1;height:6px;border-radius:9px;background:var(--line2);overflow:hidden}.marsh-q .yol i{display:block;height:100%;background:var(--blue);border-radius:9px}
+/* Demurraj hisoblagichi */
+.dem{display:flex;gap:12px;align-items:center;border-radius:var(--r);padding:10px 12px;background:var(--grnt);color:var(--grn);font-size:14px;margin-top:10px}
+.dem b{font-size:18px}.dem.sa{background:var(--ambt);color:var(--amb)}.dem.qi{background:var(--redt);color:var(--red)}
+.dem .soat{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;flex:none;font-weight:800;font-size:16px}
+/* Hujjatlar */
+.hujj{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.hujj label,.hujj div,.hujj button{width:100%;text-align:left;font:inherit;color:inherit;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:var(--r);padding:9px 12px;min-height:44px;font-size:14px;background:#fff}
+.hujj input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.hujj button{cursor:pointer}.hujj button:hover{border-color:var(--blue)}
+.hujj .yo{border-color:#f0c2bd;background:var(--redt)}
+.hujj svg.i{width:18px;height:18px}.hujj .bor svg{color:var(--grn)}.hujj .yo svg{color:var(--red)}
+/* Kalkulyator */
+.kalk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.kalk .natija{position:sticky;top:16px}
+.kalk fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}
+.kalk legend{font-weight:700;font-size:14px;margin-bottom:8px;padding:0}
+.kalk .may2{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.hq{display:grid;gap:0;font-size:14.5px}
+.hq>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.hq>div>span:first-child{color:var(--tx2);min-width:0;flex:1 1 auto}.hq>div>b,.hq>div>span:last-child{text-align:right;white-space:nowrap;flex:none}
+.qator2>*{min-width:0}
+.hq .ost{font-size:12.5px;color:var(--muted);display:block;white-space:normal}
+.hq .kat{font-weight:750;font-size:16px;border-bottom:0;border-top:2px solid var(--ink);margin-top:4px;padding-top:9px}
+.hq>.kat>span:first-child{color:var(--ink)}
+.foy{border-radius:var(--r2);padding:14px 16px;margin-top:12px;background:var(--grnt);color:var(--grn)}
+.foy.yom{background:var(--redt);color:var(--red)}
+.foy .q{font-size:24px;font-weight:800;line-height:1.15}.foy .p{font-size:13.5px;margin-top:2px}
+.sez{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.sez div{border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-size:12.5px;background:#fff}
+.sez div b{display:block;font-size:13px}.sez div.hoz{border-color:var(--blue);background:var(--bluet)}
+.sez .yom b{color:var(--red)}.sez .yax b{color:var(--grn)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:6px 0 10px}
+.chk input{width:20px;height:20px;margin-top:1px;accent-color:var(--blue);flex:none}
+/* Valyuta kartalari */
+.val{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.val .kp .kod{display:inline-block;font-size:12px;font-weight:700;background:var(--bluet);color:var(--blue);border-radius:6px;padding:1px 7px;margin-bottom:6px}
+.kurs{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--tx2)}
+.kurs b{color:var(--ink)}
+/* Akt sverka */
+.akt-bosh{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;font-size:14px;margin-bottom:12px}
+.akt-bosh>div>span{display:block;color:var(--muted);font-size:12.5px}
+.saldo{font-weight:750}
+.kod{font-family:ui-monospace,Consolas,monospace;font-size:.92em;letter-spacing:.01em}
+@media (max-width:1100px){.val{grid-template-columns:repeat(2,1fr)}.kalk{grid-template-columns:1fr}.kalk .natija{position:static}}
+@media (max-width:899px){
+	.val{gap:10px}
+	.marsh{flex-direction:column;overflow:visible;padding:0}
+	.marsh .n{text-align:left;padding:0 0 14px 30px;min-width:0;flex:none}
+	.marsh .n::before{top:0;bottom:0;left:9px;right:auto;width:3px;height:auto}
+	.marsh .n:first-child::before{left:9px;top:8px}.marsh .n:last-child::before{right:auto;bottom:calc(100% - 8px)}
+	.marsh .n::after{top:1px;left:3px}.marsh .n.hoz::after{left:1px;top:-1px}
+	.marsh .n.hoz::before{background:linear-gradient(180deg,var(--blue) 50%,var(--line) 50%)}
+	.sez{grid-template-columns:repeat(5,minmax(0,1fr))}.sez div{font-size:11.5px;padding:6px 2px}
+}
+@media print{.bosh .ong,.pastki,.orqa,.yor,.xabar,#oyna{display:none!important}.k{box-shadow:none;border:0;padding:0}body{background:#fff}}
+
+/* Big Tour qo'shimchalari */
+.kich-s{font-size:13px;font-weight:650;color:var(--muted);margin:14px 0 4px}
+.turlar{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.turlar .marsh-q .yol i{background:var(--acc)}
+.el .nom small{font-weight:600;color:var(--muted);font-size:13px}
+.yon .belgi span,.tepa b{letter-spacing:.01em}
+@media (max-width:420px){.turlar{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div id="ilova"></div>
+<div id="oyna"></div>
+<div id="xabar" aria-live="polite"></div>
+<noscript><p style="padding:24px">Для работы демо включите JavaScript в браузере.</p></noscript>
+<script>
+(() => {
+'use strict';
+/* ===== til.js ===== */
+/* Til: asosiy til rus, yonida o'zbekcha (lotin). Matnlar L(ru, uz) bilan yoziladi.
+   Ism-familiyalar ma'lumotda kirillcha (ruscha) yozilgan — o'zbekcha ko'rinishda lotinga o'giriladi. */
+const Til = (() => {
+	const M = { А: 'A', Б: 'B', В: 'V', Г: 'G', Д: 'D', Е: 'E', Ё: 'Yo', Ж: 'J', З: 'Z', И: 'I', Й: 'Y', К: 'K', Л: 'L', М: 'M', Н: 'N', О: 'O', П: 'P', Р: 'R', С: 'S', Т: 'T', У: 'U', Ф: 'F', Х: 'X', Ц: 'Ts', Ч: 'Ch', Ш: 'Sh', Щ: 'Sh', Ъ: '', Ы: 'I', Ь: '', Э: 'E', Ю: 'Yu', Я: 'Ya', Ў: 'O‘', Қ: 'Q', Ғ: 'G‘', Ҳ: 'H' };
+	const UNLI = /[АЕЁИОУЫЭЮЯаеёиоуыэюяЬЪьъ]/;
+	function lat(s) {
+		s = String(s == null ? '' : s);
+		let r = '';
+		for (let i = 0; i < s.length; i++) {
+			const ch = s[i], up = ch.toUpperCase(), oldin = i ? s[i - 1] : '';
+			let t = M[up];
+			if (t === undefined) { r += ch; continue; }
+			// «Е» so'z boshida yoki unlidan keyin — «Ye» (Елена → Yelena, Алиев → Aliyev)
+			if (up === 'Е' && (!oldin || !/[А-ЯЁа-яё]/.test(oldin) || UNLI.test(oldin))) t = 'Ye';
+			if (ch !== up) t = t.toLowerCase();
+			else if (t.length > 1 && s[i + 1] && s[i + 1] === s[i + 1].toUpperCase() && /[А-ЯЁ]/.test(s[i + 1])) t = t.toUpperCase();
+			r += t;
+		}
+		return r;
+	}
+	// Qidiruv uchun: ikkala tilda ham bir xil topilsin
+	const qid = s => lat(String(s == null ? '' : s)).toLowerCase().replace(/[‘’'ʻʼ`]/g, '').replace(/\s+/g, ' ').trim();
+	return { lat, qid };
+})();
+
+
+/* ===== malumot.js ===== */
+/* Namuna ma'lumotlari. HAMMASI O'YLAB TOPILGAN: mijoz-kompaniyalar, ismlar, telefonlar, maoshlar, haqlar, to'lovlar.
+   Haqiqiy — faqat agentlik nomi (ABRAMYAN HR GROUP). Sanalar bugungi kunga nisbatan (kun siljishi) — namuna har doim «yangi» ko'rinadi.
+   Pul — so'mda. */
+const Malumot = (() => {
+	const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+	const ms = s => { const p = s.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); };
+	const qosh = (s, n) => { const d = new Date(ms(s) + n * 864e5); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); };
+	const ishKun = (s, n) => { let d = s, k = 0; while (k < n) { d = qosh(d, 1); const w = new Date(ms(d)).getUTCDay(); if (w !== 0 && w !== 6) k++; } return d; };
+
+	const XODIMLAR = [
+		{ id: 'r1', rol: 'rahbar', ism: null, pin: '1111', maosh: 0 },
+		{ id: 'k1', rol: 'rekruter', ism: 'Ким Анна', pin: '2222', maosh: 7000000 },
+		{ id: 'k2', rol: 'rekruter', ism: 'Рахимова Дильноза', pin: '2222', maosh: 6000000 },
+		{ id: 'k3', rol: 'rekruter', ism: 'Алиев Тимур', pin: '2222', maosh: 6000000 },
+		{ id: 'd1', rol: 'kadr', ism: 'Юсупова Лола', pin: '3333', maosh: 5500000 },
+		{ id: 'b1', rol: 'buxgalter', ism: 'Пак Ирина', pin: '4444', maosh: 5000000 },
+	];
+	const s = (ru, uz) => ({ ru, uz });
+	// Mijoz-kompaniyalar (nomlar o'ylab topilgan). stavka — haq, oylik maoshga nisbatan %; kadr — kadr ish yuritish abonenti
+	const MIJOZLAR = [
+		{ id: 'c1', nom: 'Navbahor Retail', soha: s('Сеть магазинов у дома', 'Uy yonidagi do‘konlar tarmog‘i'), vakil: 'Норматова Шахзода', vlav: s('HR-директор', 'HR-direktor'), tel: '+998 90 311 42 17', stavka: 100, avansF: 30, kafolat: 90, kadr: null },
+		{ id: 'c2', nom: 'Kamalak Pharm', soha: s('Дистрибуция лекарств', 'Dori-darmon distributsiyasi'), vakil: 'Саидов Фаррух', vlav: s('Коммерческий директор', 'Tijorat direktori'), tel: '+998 93 520 18 64', stavka: 100, avansF: 50, kafolat: 90, kadr: null },
+		{ id: 'c3', nom: 'Orzu Mebel', soha: s('Мебельное производство', 'Mebel ishlab chiqarish'), vakil: 'Холматов Улугбек', vlav: s('Генеральный директор', 'Bosh direktor'), tel: '+998 97 702 55 31', stavka: 100, avansF: 30, kafolat: 90, kadr: { xodim: 52, oylik: 6500000 } },
+		{ id: 'c4', nom: 'TexnoBuild Group', soha: s('Строительство', 'Qurilish'), vakil: 'Азимов Шерзод', vlav: s('Директор по персоналу', 'Xodimlar bo‘yicha direktor'), tel: '+998 99 840 27 09', stavka: 120, avansF: 50, kafolat: 90, kadr: null },
+		{ id: 'c5', nom: 'Sayqal Logistics', soha: s('Логистика и склад', 'Logistika va ombor'), vakil: 'Мирзаева Зарина', vlav: s('Руководитель HR', 'HR rahbari'), tel: '+998 90 975 63 40', stavka: 100, avansF: 30, kafolat: 90, kadr: null },
+		{ id: 'c6', nom: 'Asl Coffee', soha: s('Сеть кофеен', 'Qahvaxonalar tarmog‘i'), vakil: 'Назарова Лайло', vlav: s('Операционный директор', 'Operatsion direktor'), tel: '+998 94 618 30 72', stavka: 100, avansF: 30, kafolat: 90, kadr: { xodim: 64, oylik: 7500000 } },
+		{ id: 'c7', nom: 'Barqaror Finans', soha: s('Микрофинансовая организация', 'Mikromoliya tashkiloti'), vakil: 'Ганиев Тимур', vlav: s('Заместитель председателя', 'Rais o‘rinbosari'), tel: '+998 95 143 88 26', stavka: 100, avansF: 50, kafolat: 90, kadr: null },
+		{ id: 'c8', nom: 'Yashil Vodiy Agro', soha: s('Агрохолдинг', 'Agroxolding'), vakil: 'Турсунов Илхом', vlav: s('Финансовый директор', 'Moliya direktori'), tel: '+998 91 207 49 55', stavka: 120, avansF: 50, kafolat: 90, kadr: null },
+		{ id: 'c9', nom: 'Digital Ipak', soha: s('IT-разработка', 'IT-dasturlash'), vakil: 'Цой Юлия', vlav: s('Head of People', 'Head of People'), tel: '+998 33 455 12 80', stavka: 100, avansF: 30, kafolat: 90, kadr: { xodim: 28, oylik: 4500000 } },
+		{ id: 'c10', nom: 'Mehr Clinic', soha: s('Многопрофильная клиника', 'Ko‘p tarmoqli klinika'), vakil: 'Хамидова Дилафруз', vlav: s('Главный врач', 'Bosh shifokor'), tel: '+998 98 360 74 19', stavka: 100, avansF: 30, kafolat: 90, kadr: { xodim: 41, oylik: 6000000 } },
+	];
+	/* Vakansiyalar. o — ochilgan kun (bugundan nisbatan), h — ishga chiqqanlar (chiqish kuni; {c, ketdi, s} — sinovda ketdi; {c, kaf:1} — kafolat bo'yicha almashtirish),
+	   p — voronkadagilar: taklif (taklif kuni), mijoz / suhbat (suhbat kuni yoki null), javob (javob kuni), rad (soni). t — tolov: avans to'landi (kun yoki null), q — qoldiqlar to'landi (har chiqqan uchun kun yoki null) */
+	const V = [
+		{ id: 'V-101', m: 'c1', lav: s('Управляющий магазином', 'Do‘kon boshqaruvchisi'), ok: 9000000, n: 1, r: 'k2', o: -70, h: [-40], p: { rad: 4 }, av: -68, q: [-36] },
+		{ id: 'V-102', m: 'c1', lav: s('Кассир-продавец', 'Kassir-sotuvchi'), ok: 4500000, n: 5, fiks: 2500000, r: 'k2', o: -40, h: [-22, -22, -8], p: { taklif: [-2], mijoz: [1], suhbat: [0, null], javob: [-1, -3, -6], rad: 3 }, av: -38, q: [-18, -18, null] },
+		{ id: 'V-103', m: 'c2', lav: s('Медицинский представитель', 'Tibbiy vakil'), ok: 10000000, n: 2, r: 'k1', o: -55, h: [-20], p: { mijoz: [1, 2], suhbat: [null], javob: [-2, -5], rad: 4 }, av: -53, q: [-16] },
+		{ id: 'V-104', m: 'c2', lav: s('Фармацевт', 'Farmatsevt'), ok: 7000000, n: 1, r: 'k3', o: -18, p: { suhbat: [0, 2], javob: [-1, -2, -4, -7], rad: 1 }, av: -16 },
+		{ id: 'V-105', m: 'c3', lav: s('Технолог мебельного производства', 'Mebel ishlab chiqarish texnologi'), ok: 12000000, n: 1, r: 'k1', o: -110, h: [-86], p: { rad: 5 }, av: -108, q: [-82] },
+		{ id: 'V-106', m: 'c3', lav: s('Менеджер по продажам', 'Sotuv menejeri'), ok: 8000000, n: 2, r: 'k3', o: -35, h: [3], p: { mijoz: [null], suhbat: [1, null], javob: [-1, -2, -5], rad: 2 }, av: -33 },
+		{ id: 'V-107', m: 'c4', lav: s('Главный инженер проекта', 'Loyiha bosh muhandisi'), ok: 25000000, n: 1, r: 'k1', o: -48, p: { taklif: [-4], mijoz: [3], javob: [-6], rad: 3 }, av: -46, test: 1 },
+		{ id: 'V-108', m: 'c4', lav: s('Инженер-сметчик', 'Smetachi muhandis'), ok: 11000000, n: 1, r: 'k3', o: -95, h: [{ c: -75, ketdi: -20, s: 0 }], p: { mijoz: [2], suhbat: [null], javob: [-3, -4], rad: 2 }, av: -93, q: [-71] },
+		{ id: 'V-109', m: 'c5', lav: s('Логист', 'Logist'), ok: 9000000, n: 1, r: 'k2', o: -25, p: { mijoz: [0], suhbat: [null], javob: [-2, -8], rad: 2 }, av: -23 },
+		{ id: 'V-110', m: 'c5', lav: s('Диспетчер', 'Dispetcher'), ok: 6000000, n: 1, r: 'k2', o: -62, h: [-45], p: { rad: 3 }, av: -60, q: [-41] },
+		{ id: 'V-111', m: 'c6', lav: s('Бариста', 'Barista'), ok: 4000000, n: 4, fiks: 1800000, r: 'k3', o: -30, h: [-12, -12], p: { taklif: [-1], suhbat: [0, 1], javob: [-1, -2, -3, -5], rad: 3 }, av: -28, q: [-7, null] },
+		{ id: 'V-112', m: 'c6', lav: s('Управляющий кофейней', 'Qahvaxona boshqaruvchisi'), ok: 10000000, n: 1, r: 'k1', o: -14, p: { suhbat: [1], javob: [-1, -4, -6], rad: 1 }, av: -12 },
+		{ id: 'V-113', m: 'c7', lav: s('Главный бухгалтер', 'Bosh buxgalter'), ok: 18000000, n: 1, r: 'k1', o: -88, h: [-66], p: { rad: 4 }, av: -86, q: [-62], test: 1 },
+		{ id: 'V-114', m: 'c7', lav: s('Кредитный эксперт', 'Kredit mutaxassisi'), ok: 7500000, n: 3, r: 'k2', o: -50, h: [-30, -15], p: { mijoz: [2], suhbat: [null], javob: [-2, -4], rad: 3 }, av: -48, q: [-26, null] },
+		{ id: 'V-115', m: 'c8', lav: s('Агроном', 'Agronom'), ok: 9500000, n: 1, r: 'k3', o: -42, pauza: -10, p: { suhbat: [null], javob: [-12], rad: 2 }, av: -40 },
+		{ id: 'V-116', m: 'c8', lav: s('Финансовый директор', 'Moliya direktori'), ok: 35000000, n: 1, r: 'k1', o: -150, h: [-118], p: { rad: 6 }, av: -148, q: [-113], test: 1 },
+		{ id: 'V-117', m: 'c9', lav: s('Frontend-разработчик', 'Frontend-dasturchi'), ok: 20000000, n: 1, r: 'k1', o: -28, p: { mijoz: [1, null], suhbat: [null], javob: [-1, -2, -3, -4, -6], rad: 3 }, av: -26, test: 1 },
+		{ id: 'V-118', m: 'c9', lav: s('QA-инженер', 'QA-muhandis'), ok: 14000000, n: 1, r: 'k3', o: -58, h: [-30], p: { rad: 4 }, av: -56, q: [-26] },
+		{ id: 'V-119', m: 'c10', lav: s('Врач-кардиолог', 'Kardiolog shifokor'), ok: 22000000, n: 1, r: 'k2', o: -21, p: { suhbat: [2], javob: [-5], rad: 1 }, av: -19 },
+		{ id: 'V-120', m: 'c10', lav: s('Администратор ресепшн', 'Resepshn administratori'), ok: 5500000, n: 1, r: 'k3', o: -9, p: { javob: [-1, -3, -4] }, av: null },
+		{ id: 'V-121', m: 'c3', lav: s('Бухгалтер-калькулятор', 'Kalkulyator-buxgalter'), ok: 7000000, n: 1, r: 'k2', o: -3, p: { javob: [-1] }, av: null },
+		{ id: 'V-122', m: 'c2', lav: s('Супервайзер отдела продаж', 'Sotuv bo‘limi supervayzeri'), ok: 13000000, n: 1, r: 'k1', o: -100, h: [-78], p: { rad: 4 }, av: -98, q: [-74] },
+		{ id: 'V-123', m: 'c9', lav: s('Product-менеджер', 'Product-menejer'), ok: 24000000, n: 1, r: 'k1', o: -75, h: [-55], p: { rad: 5 }, av: -73, q: [-51], test: 1 },
+		{ id: 'V-124', m: 'c7', lav: s('Специалист call-центра', 'Call-markaz mutaxassisi'), ok: 5000000, n: 2, fiks: 2000000, r: 'k2', o: -80, h: [-60, { c: -58, ketdi: -35, s: 1 }, { c: -18, kaf: 1 }], p: { rad: 3 }, av: -78, q: [-56, -54] },
+		{ id: 'V-125', m: 'c5', lav: s('Менеджер по ВЭД', 'Tashqi savdo menejeri'), ok: 15000000, n: 1, r: 'k2', o: -38, h: [-10], p: { rad: 3 }, av: -36, q: [-5] },
+		{ id: 'V-126', m: 'c1', lav: s('Мерчендайзер', 'Merchandayzer'), ok: 5000000, n: 3, fiks: 2000000, r: 'k3', o: -33, h: [-19, -19, -6], p: { rad: 2 }, av: -31, q: [-15, -15, null] },
+	];
+	const ERK = ['Азиз', 'Бобур', 'Жасур', 'Отабек', 'Санжар', 'Шерзод', 'Фаррух', 'Улугбек', 'Тимур', 'Рустам', 'Дмитрий', 'Артём', 'Сергей', 'Алишер', 'Нодир', 'Илхом', 'Достон', 'Сардор', 'Мурод', 'Акмал', 'Бехзод', 'Анвар', 'Элдор', 'Камрон', 'Руслан', 'Жамшид', 'Шохрух', 'Игорь'];
+	const AYOL = ['Мадина', 'Шахноза', 'Нилуфар', 'Дилафруз', 'Севара', 'Камола', 'Гульнора', 'Феруза', 'Зарина', 'Лайло', 'Малика', 'Диана', 'Екатерина', 'Ольга', 'Юлия', 'Алина', 'Наргиза', 'Мохира', 'Шахло', 'Умида'];
+	const FAM = ['Каримов', 'Рахимов', 'Нурматов', 'Юсупов', 'Холматов', 'Азимов', 'Саидов', 'Мирзаев', 'Ганиев', 'Абдуллаев', 'Каюмов', 'Исаев', 'Турсунов', 'Эргашев', 'Хасанов', 'Валиев', 'Шарипов', 'Расулов', 'Махмудов', 'Камалов', 'Юлдашев', 'Ахмедов', 'Норбоев', 'Аминов', 'Усманов', 'Назаров', 'Бакиров', 'Хамидов', 'Рашидов', 'Исмоилов', 'Пак', 'Ким', 'Ли', 'Цой', 'Тен', 'Хван', 'Смирнов'];
+	const MANBA_T = ['hh', 'tg', 'hh', 'baza', 'ig', 'hh', 'tavsiya', 'li', 'tg', 'hh'];
+
+	function urug(bugunDate) {
+		const t = iso(bugunDate), k = n => qosh(t, n);
+		let ni = 0, hi = 0, xi = 0;
+		const band = new Set();
+		function yangiIsm() {
+			for (; ;) {
+				const i = ni * 7 + band.size * 3, ayol = (i % 5) % 2 === 1;
+				const f = FAM[(i * 11 + band.size) % FAM.length], ism = ayol ? AYOL[(i * 3 + band.size) % AYOL.length] : ERK[(i * 5 + band.size) % ERK.length];
+				const fam = ayol && /(ов|ев)$/.test(f) ? f + 'а' : f;
+				const r = fam + ' ' + ism;
+				if (!band.has(r)) { band.add(r); return r; }
+				ni++;
+			}
+		}
+		const tel = i => '+998 ' + ['90', '93', '97', '99', '94', '91', '95', '33', '88'][i % 9] + ' ' + String(100 + (i * 37) % 900) + ' ' + String(10 + (i * 53) % 90) + ' ' + String(10 + (i * 29) % 90);
+		const nomzodlar = [], vakansiyalar = [], xarajat = [], kadr = [];
+		const xar = (sana, tur, summa, vak, izoh) => { if (sana <= t) xarajat.push({ id: 'X-' + (++xi), sana, tur, summa, vak: vak || null, izoh: izoh || null }); };
+		const mij = id => MIJOZLAR.find(c => c.id === id);
+		const kadrV = (mijoz, xodim, tur, muddat, bajarildi, nomzod) => kadr.push({ id: 'H-' + (201 + hi++), mijoz, xodim, tur, muddat, holat: bajarildi ? 'bajarildi' : 'ochiq', bajarildi: bajarildi || null, nomzod: nomzod || null, izoh: null });
+
+		for (const x of V) {
+			const c = mij(x.m), ochildi = k(x.o);
+			const v = { id: x.id, mijoz: x.m, lav: x.lav, oklad: x.ok, soni: x.n, fiks: x.fiks || 0, avansF: c.avansF, rek: x.r, ochildi, holat: 'ochiq', yopildi: null, tol: [], voqea: [{ sana: ochildi, k: 'ochildi' }] };
+			vakansiyalar.push(v);
+			const top = x.ok >= 18000000 || c.stavka > 100;
+			xar(ochildi, 'reklama', top ? 900000 : 450000, v.id, s('Публикация на hh.uz', 'hh.uz da e’lon'));
+			if (x.fiks) xar(k(x.o + 2), 'reklama', 600000, v.id, s('Реклама в Telegram-каналах', 'Telegram kanallarda reklama'));
+			if (x.test) xar(k(x.o + 10), 'test', 700000, v.id, s('Тестирование и оценка кандидатов', 'Nomzodlarni test va baholash'));
+			const yangiN = (o) => { const n = Object.assign({ id: 'N-' + (1001 + nomzodlar.length), ism: yangiIsm(), tel: tel(nomzodlar.length), vak: v.id, manba: MANBA_T[nomzodlar.length % MANBA_T.length], bosqich: 'javob', sana: null, oxirgi: null, uchr: null, maosh: 0, chiqish: null, ketdi: null, kafolatda: false, kafolat: false, radKim: null, sabab: null, voqea: [] }, o); nomzodlar.push(n); return n; };
+			const yol = (n, bosq, d0, d1) => { // javobdan bosqichgacha voqealar d0 → d1 oralig'ida
+				const tart = ['javob', 'suhbat', 'mijoz', 'taklif', 'chiqish', 'sinov', 'otdi'].slice(0, ['javob', 'suhbat', 'mijoz', 'taklif', 'chiqish', 'sinov', 'otdi'].indexOf(bosq) + 1);
+				const qad = Math.max(1, tart.length - 1);
+				tart.forEach((b, j) => { const kun = j === tart.length - 1 ? d1 : Math.round(d0 + (d1 - d0) * j / qad); n.voqea.unshift(b === 'javob' ? { sana: k(kun), k: 'javob' } : { sana: k(kun), k: 'b', b }); });
+				n.sana = k(d0); n.oxirgi = k(d1); n.bosqich = bosq;
+			};
+			// Ishga chiqqanlar
+			(x.h || []).forEach((h, j) => {
+				const o = typeof h === 'number' ? { c: h } : h;
+				const n = yangiN({ maosh: x.ok, kafolat: !!o.kaf });
+				const d0 = Math.max(x.o + 1, o.c - 26), ofer = o.c - 9;
+				if (o.c > 0) { yol(n, 'taklif', Math.max(x.o + 1, -24), Math.min(-2, ofer)); n.voqea.unshift({ sana: k(Math.min(-1, ofer + 2)), k: 'b', b: 'chiqish' }); n.bosqich = 'chiqish'; n.oxirgi = k(Math.min(-1, ofer + 2)); n.chiqish = k(o.c); }
+				else {
+					yol(n, 'taklif', o.kaf ? Math.max(o.c - 14, -34) : d0, ofer);
+					n.voqea.unshift({ sana: k(ofer + 2), k: 'b', b: 'chiqish' }); n.voqea.unshift({ sana: k(o.c), k: 'b', b: 'sinov' });
+					n.chiqish = k(o.c); n.bosqich = 'sinov'; n.oxirgi = k(o.c);
+					if (o.ketdi) { n.bosqich = 'ketdi'; n.ketdi = k(o.ketdi); n.kafolatda = o.ketdi <= o.c + c.kafolat; n.sabab = o.s; n.oxirgi = n.ketdi; n.voqea.unshift({ sana: n.ketdi, k: 'ketdi', s: o.s }); v.voqea.unshift({ sana: n.ketdi, k: 'kafolat', n: n.id }); }
+					else if (o.c + 90 <= 0) { n.bosqich = 'otdi'; n.oxirgi = k(o.c + 90); n.voqea.unshift({ sana: n.oxirgi, k: 'b', b: 'otdi' }); }
+				}
+				// Kadr mijozlarida ishga qabul hujjatlari
+				if (c.kadr) {
+					const ch = n.chiqish, enst = ishKun(ch, 5);
+					kadrV(c.id, n.ism, 'qabul', ch, ch <= t ? ch : null, n.id);
+					kadrV(c.id, n.ism, 'enst', enst, enst < k(-4) && !(c.id === 'c6' && j === 1) ? qosh(ch, 3) : null, n.id); // Asl Coffee: bitta shartnoma hali ro'yxatdan o'tmagan
+					if (n.bosqich === 'sinov' || n.bosqich === 'chiqish') kadrV(c.id, n.ism, 'sinov', qosh(ch, 90), null, n.id);
+				}
+			});
+			// Voronkadagilar
+			const p = x.p || {};
+			(p.taklif || []).forEach(d => { const n = yangiN({ maosh: Math.round(x.ok * 1.05 / 100000) * 100000 }); yol(n, 'taklif', Math.max(x.o + 1, d - 14), d); });
+			(p.mijoz || []).forEach((d, j) => { const n = yangiN({ maosh: x.ok }); yol(n, 'mijoz', Math.max(x.o + 1, -12 - j * 2), -1 - j); n.uchr = d === null ? null : k(d); });
+			(p.suhbat || []).forEach((d, j) => { const n = yangiN({ maosh: Math.round(x.ok * (0.95 + j * 0.1) / 100000) * 100000 }); yol(n, 'suhbat', Math.max(x.o + 1, -5 - j * 2), -1); n.uchr = d === null ? null : k(d); });
+			(p.javob || []).forEach((d, j) => { const n = yangiN({ maosh: Math.round(x.ok * (0.9 + (j % 3) * 0.1) / 100000) * 100000 }); yol(n, 'javob', Math.max(x.o, d), Math.max(x.o, d)); });
+			for (let j = 0; j < (p.rad || 0); j++) {
+				const n = yangiN({ maosh: Math.round(x.ok * (1 + (j % 3) * 0.15) / 100000) * 100000 });
+				const qayer = ['javob', 'suhbat', 'mijoz', 'taklif', 'suhbat'][j % 5], d0 = Math.min(-2, x.o + 2 + j * 3), d1 = Math.min(-1, d0 + 4 + j % 3);
+				yol(n, qayer, d0, d1 - 1);
+				n.bosqich = 'rad'; n.radKim = qayer === 'javob' ? 'agentlik' : qayer === 'mijoz' ? 'mijoz' : ['agentlik', 'nomzod'][j % 2]; n.sabab = qayer === 'taklif' ? 2 : qayer === 'mijoz' ? 3 : [0, 1, 4][j % 3]; n.oxirgi = k(d1);
+				n.voqea.unshift({ sana: k(d1), k: 'rad', kim: n.radKim, s: n.sabab, b: qayer });
+			}
+			// Holat
+			const ishda = nomzodlar.filter(n => n.vak === v.id && ['chiqish', 'sinov', 'otdi'].includes(n.bosqich));
+			if (x.pauza) { v.holat = 'pauza'; v.voqea.unshift({ sana: k(x.pauza), k: 'pauza' }); }
+			else if (ishda.length >= v.soni) { v.holat = 'yopildi'; v.yopildi = ishda.map(n => n.chiqish).sort().pop(); if (v.yopildi > t) v.yopildi = t; v.voqea.unshift({ sana: v.yopildi, k: 'yopildi' }); }
+			// To'lovlar: avans va har chiqqan nomzod uchun qoldiq
+			const haq = v.fiks || Math.round(v.oklad * c.stavka / 100 / 1000) * 1000, avK = Math.round(haq * v.avansF / 100 / 1000) * 1000;
+			if (x.av != null) { v.tol.push({ sana: k(x.av), summa: avK * v.soni, usul: 'bank', tur: 'avans' }); v.voqea.unshift({ sana: k(x.av), k: 'tolov', s: avK * v.soni }); }
+			(x.q || []).forEach(d => { if (d != null) { v.tol.push({ sana: k(d), summa: haq - avK, usul: 'bank', tur: 'qoldiq' }); v.voqea.unshift({ sana: k(d), k: 'tolov', s: haq - avK }); } });
+			v.voqea.sort((a, b) => a.sana < b.sana ? 1 : a.sana > b.sana ? -1 : 0);
+		}
+		for (const n of nomzodlar) n.voqea.sort((a, b) => a.sana < b.sana ? 1 : a.sana > b.sana ? -1 : 0);
+
+		// Kadr ish yuritish: boshqa vazifalar
+		const bir = (oy0, kun) => { const p = t.split('-'); const d = new Date(Date.UTC(+p[0], +p[1] - 1 + oy0, kun)); return d.toISOString().slice(0, 10); };
+		const xod = { c3: ['Холматов Сардор', 'Каримова Нилуфар', 'Бакиров Жасур'], c6: ['Усманова Севара', 'Расулов Бехзод', 'Тен Игорь'], c9: ['Ли Сергей', 'Аминова Камола', 'Шарипов Акмал'], c10: ['Исмоилова Мохира', 'Валиев Нодир', 'Эргашева Феруза'] };
+		const vz = [
+			['c3', null, 'grafik', 21], ['c3', null, 'shtat', 30], ['c3', 0, 'tatil', 5], ['c3', 1, 'muddatli', 9], ['c3', 2, 'tatil', -12, -14],
+			['c6', null, 'tibbiy', 2], ['c6', 0, 'muddatli', -2], ['c6', 1, 'boshatish', -6, -6], ['c6', null, 'grafik', 21], ['c6', 2, 'tatil', 12],
+			['c9', 0, 'tatil', 3], ['c9', null, 'grafik', 21], ['c9', 1, 'muddatli', 16], ['c9', null, 'shtat', 30], ['c9', 2, 'tatil', -20, -21],
+			['c10', null, 'tibbiy', 7], ['c10', 0, 'muddatli', 1], ['c10', 1, 'tatil', -1], ['c10', null, 'grafik', 21], ['c10', 2, 'boshatish', -15, -15],
+		];
+		for (const [m, xi2, tur, d, baj] of vz) kadrV(m, xi2 === null ? null : xod[m][xi2], tur, k(d), baj != null ? k(baj) : null);
+		kadr.sort((a, b) => a.muddat < b.muddat ? -1 : a.muddat > b.muddat ? 1 : 0);
+
+		// Kadr abonent to'lovlari (oxirgi 3 oy; har oyning 10-sanasigacha). Asl Coffee joriy oyni hali to'lamagan
+		const ktol = {};
+		for (const c of MIJOZLAR) if (c.kadr) ktol[c.id] = [];
+		for (let i = 2; i >= 0; i--) {
+			const oy = bir(-i, 1).slice(0, 7);
+			for (const c of MIJOZLAR) {
+				if (!c.kadr) continue;
+				let kun = bir(-i, c.id === 'c10' ? 12 : 7);
+				if (i === 0 && c.id === 'c6') continue;
+				if (kun > t) continue;
+				ktol[c.id].push({ sana: kun, summa: c.kadr.oylik, oy, usul: 'bank' });
+			}
+		}
+		// Umumiy xarajatlar (har oy)
+		for (let i = 2; i >= 0; i--) {
+			xar(bir(-i, 1), 'ofis', 6000000, null, s('Аренда офиса, Мирабадский район', 'Ofis ijarasi, Mirobod tumani'));
+			xar(bir(-i, 2), 'baza', 2400000, null, s('Доступ к базе резюме hh.uz', 'hh.uz rezyume bazasi'));
+			xar(bir(-i, 3), 'aloqa', 600000, null, s('Связь, интернет, IP-телефония', 'Aloqa, internet, IP-telefoniya'));
+		}
+		xarajat.sort((a, b) => a.sana < b.sana ? 1 : a.sana > b.sana ? -1 : 0);
+
+		const mijozlar = MIJOZLAR.map(c => Object.assign(JSON.parse(JSON.stringify(c)), { ktol: ktol[c.id] || [] }));
+		return {
+			v: 1, bugun: t, xodimlar: JSON.parse(JSON.stringify(XODIMLAR)), mijozlar, vakansiyalar, nomzodlar, kadr, xarajat,
+			kassaBosh: 42000000, bonusF: 10, norma: 6,
+			sanoq: { V: 126, N: 1000 + nomzodlar.length, H: 200 + kadr.length, X: xi },
+		};
+	}
+	return { urug, iso, ishKun };
+})();
+
+
+/* ===== ilova1.js ===== */
+/* ABRAMYAN HR GROUP — boshqaruv tizimi namunasi. 1-qism: holat, hisob-kitob, qobiq, kirish.
+   Fayllar qurish\qurish.mjs bilan bitta index.html ga yig'iladi (umumiy doira ichida). */
+const KALIT = 'abramyan_namuna_v1';
+let db = null;
+const ui = { rol: null, kim: null, til: 'ru', tanlov: null, pinXato: false, oxirgiYol: '' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const L = (ru, uz) => ui.til === 'uz' ? uz : ru;
+const Lo = o => o == null ? '' : typeof o === 'string' ? o : (ui.til === 'uz' ? o.uz : o.ru);
+const nm = s => ui.til === 'uz' ? Til.lat(s) : String(s == null ? '' : s); // ism-familiya
+const enm = s => esc(nm(s));
+
+/* ---------- Saqlash ---------- */
+function saqla() { try { localStorage.setItem(KALIT, JSON.stringify({ db, ui: { til: ui.til, rol: ui.rol, kim: ui.kim } })); } catch (e) { /* xotira yopiq bo'lsa ham ishlaydi */ } }
+function yukla() {
+	let s = null;
+	try { s = JSON.parse(localStorage.getItem(KALIT) || 'null'); } catch (e) { s = null; }
+	const bugun = Malumot.iso(new Date());
+	if (s && s.ui && (s.ui.til === 'ru' || s.ui.til === 'uz')) ui.til = s.ui.til;
+	if (s && s.db && s.db.v === 1 && s.db.bugun === bugun && (!s.ui.rol || ROL[s.ui.rol])) { db = s.db; ui.rol = s.ui.rol || null; ui.kim = s.ui.kim || null; }
+	else { db = Malumot.urug(new Date()); ui.rol = null; ui.kim = null; }
+}
+
+/* ---------- Sana va pul ---------- */
+const kunMs = iso => { const p = iso.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); };
+const kunFarq = iso => Math.round((kunMs(iso) - kunMs(db.bugun)) / 864e5);
+const kunOrasi = (a, b) => Math.round((kunMs(b) - kunMs(a)) / 864e5);
+const kunQosh = (iso, n) => { const d = new Date(kunMs(iso) + n * 864e5); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); };
+const ishKun = (iso, n) => Malumot.ishKun(iso, n);
+const OY_RU = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+const OY_RU_G = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const OY_UZ = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
+const sana = iso => { if (!iso) return '—'; const p = iso.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; };
+const sanaQ = iso => { if (!iso) return '—'; const p = iso.split('-'); return L(+p[2] + ' ' + OY_RU_G[+p[1] - 1], +p[2] + '-' + OY_UZ[+p[1] - 1].toLowerCase()); };
+function nisbiy(iso) {
+	if (!iso) return '—';
+	const f = kunFarq(iso);
+	if (f === 0) return L('сегодня', 'bugun'); if (f === -1) return L('вчера', 'kecha'); if (f === 1) return L('завтра', 'ertaga');
+	return f < 0 ? L(`${-f} дн. назад`, `${-f} kun oldin`) : L(`через ${f} дн.`, `${f} kundan keyin`);
+}
+const kunN = n => L(`${n} дн.`, `${n} kun`);
+const guruhla = n => (n < 0 ? '−' : '') + String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const SOM = () => L('сум', 'so‘m');
+const som = n => guruhla(n) + ' ' + SOM();
+function mln(n) { // 12 500 000 -> «12,5 млн»
+	const a = Math.abs(n), z = n < 0 ? '−' : '';
+	if (a >= 1e9) return z + String(Math.round(a / 1e7) / 100).replace('.', ',') + ' ' + L('млрд', 'mlrd');
+	if (a < 1e6) return guruhla(n);
+	return z + String(Math.round(a / 1e5) / 10).replace('.', ',') + ' ' + L('млн', 'mln');
+}
+const mlnS = n => mln(n) + ' ' + SOM();
+const foiz = n => String(Math.round(n * 10) / 10).replace('.', ',') + '%';
+const oyKey = iso => iso.slice(0, 7);
+const oyNom = key => L(OY_RU[+key.slice(5, 7) - 1], OY_UZ[+key.slice(5, 7) - 1]) + ' ' + key.slice(0, 4);
+function oylar() { const p = db.bugun.split('-'); const r = []; for (let i = 0; i < 3; i++) { const d = new Date(Date.UTC(+p[0], +p[1] - 1 - i, 1)); r.push(d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0')); } return r; }
+const keyingiYil = () => +db.bugun.slice(0, 4) + (+db.bugun.slice(5, 7) >= 9 ? 1 : 0);
+
+/* ---------- Topish ---------- */
+const topV = id => db.vakansiyalar.find(x => x.id === id);
+const topN = id => db.nomzodlar.find(x => x.id === id);
+const topM = id => db.mijozlar.find(x => x.id === id);
+const topH = id => db.kadr.find(x => x.id === id);
+const topXo = id => db.xodimlar.find(x => x.id === id);
+const ism = id => { const x = topXo(id); return !x ? '—' : x.ism ? nm(x.ism) : Lo(ROL[x.rol].n); };
+const rekruterlar = () => db.xodimlar.filter(x => x.rol === 'rekruter');
+const yig = (a, f) => a.reduce((s, x) => s + f(x), 0);
+const sortD = (a, k, teskari) => a.slice().sort((x, y) => (x[k] < y[k] ? -1 : x[k] > y[k] ? 1 : 0) * (teskari ? -1 : 1));
+
+/* ---------- Nomlar ---------- */
+const s2 = (ru, uz) => ({ ru, uz });
+const ROL = {
+	rahbar: { n: s2('Руководитель', 'Rahbar'), d: s2('Все разделы: клиенты, вакансии, кандидаты, оплаты, рекрутеры, прибыль за месяц', 'Hamma bo‘limlar: mijozlar, vakansiyalar, nomzodlar, to‘lovlar, rekruterlar, oylik foyda'), i: 'panel' },
+	rekruter: { n: s2('Рекрутер', 'Rekruter'), d: s2('Мои вакансии, воронка кандидатов, интервью и выходы на работу', 'Vakansiyalarim, nomzodlar voronkasi, suhbatlar va ishga chiqishlar'), i: 'nomzod' },
+	kadr: { n: s2('Специалист по кадрам', 'Kadr hujjatlari bo‘yicha mas’ul'), d: s2('Приказы, договоры, ЕНСТ, испытательные сроки и отпуска сотрудников клиентов', 'Mijoz xodimlari uchun buyruqlar, shartnomalar, my.mehnat.uz, sinov muddati va ta’tillar'), i: 'hujjat' },
+	buxgalter: { n: s2('Бухгалтер', 'Buxgalter'), d: s2('Авансы и остатки клиентов, расходы, отчёт за месяц', 'Mijozlar avansi va qoldig‘i, xarajatlar, oylik hisobot'), i: 'tolov' },
+};
+const BOSQ = {
+	javob: s2('Отклик', 'Javob'), suhbat: s2('Интервью с рекрутером', 'Rekruter suhbati'), mijoz: s2('Интервью у клиента', 'Mijoz suhbati'), taklif: s2('Оффер', 'Taklif'),
+	chiqish: s2('Выход назначен', 'Ishga chiqish belgilandi'), sinov: s2('Испытательный срок', 'Sinov muddati'), otdi: s2('Прошёл испытательный срок', 'Sinovdan o‘tdi'),
+	rad: s2('Отказ', 'Rad etildi'), ketdi: s2('Ушёл на испытательном сроке', 'Sinov muddatida ketdi'),
+};
+const BOSQ_T = ['javob', 'suhbat', 'mijoz', 'taklif', 'chiqish', 'sinov', 'otdi'];
+const OCHIQ_B = ['javob', 'suhbat', 'mijoz', 'taklif'];
+const ISHDA = ['chiqish', 'sinov', 'otdi'];
+const BOSHLADI = ['sinov', 'otdi', 'ketdi'];
+const BOSQ_B = { javob: '', suhbat: 'ko', mijoz: 'bi', taklif: 'sa', chiqish: 'ko', sinov: 'bi', otdi: 'ya', rad: '', ketdi: 'qi' };
+const RAD_KIM = { agentlik: s2('Не подошёл по отбору', 'Saralashdan o‘tmadi'), mijoz: s2('Отказ клиента', 'Mijoz rad etdi'), nomzod: s2('Отказался кандидат', 'Nomzod o‘zi voz kechdi') };
+const RAD_SABAB = [s2('Опыт не соответствует', 'Tajribasi mos emas'), s2('Ожидания по зарплате выше', 'Maosh kutilmasi yuqori'), s2('Принял другое предложение', 'Boshqa taklifni qabul qildi'), s2('Не прошёл интервью у клиента', 'Mijoz suhbatidan o‘tmadi'), s2('Не выходит на связь', 'Aloqaga chiqmayapti')];
+const KETDI_SABAB = [s2('Ушёл сам: не устроили условия', 'O‘zi ketdi: sharoit to‘g‘ri kelmadi'), s2('Клиент не оставил по итогам испытательного срока', 'Mijoz sinov natijasi bilan qoldirmadi'), s2('Переезд, личные причины', 'Ko‘chish, shaxsiy sabab')];
+const MANBA = { hh: 'hh.uz', tg: 'Telegram', ig: 'Instagram', li: 'LinkedIn', baza: s2('База агентства', 'Agentlik bazasi'), tavsiya: s2('Рекомендация', 'Tavsiya') };
+const VHOL = { ochiq: s2('В работе', 'Ishda'), pauza: s2('На паузе', 'To‘xtatilgan'), yopildi: s2('Закрыта', 'Yopildi') };
+const VHOL_B = { ochiq: 'ko', pauza: 'sa', yopildi: 'ya' };
+const XIZ = { podbor: s2('Подбор персонала', 'Xodim tanlash'), kadr: s2('Кадровое делопроизводство', 'Kadr ish yuritish') };
+const XTUR = { reklama: s2('Реклама вакансий', 'Vakansiya reklamasi'), test: s2('Тесты и оценка', 'Test va baholash'), baza: s2('Доступ к базе резюме', 'Rezyume bazasi'), ofis: s2('Аренда офиса', 'Ofis ijarasi'), aloqa: s2('Связь и интернет', 'Aloqa va internet'), boshqa: s2('Прочее', 'Boshqa') };
+const USUL = { bank: s2('Перечисление', 'Bank o‘tkazmasi'), karta: s2('Карта', 'Karta'), naqd: s2('Наличные', 'Naqd') };
+const KTUR = {
+	qabul: s2('Приказ о приёме на работу', 'Ishga qabul qilish buyrug‘i'), enst: s2('Регистрация трудового договора в ЕНСТ (my.mehnat.uz)', 'Mehnat shartnomasini my.mehnat.uz da ro‘yxatdan o‘tkazish'),
+	sinov: s2('Итог испытательного срока', 'Sinov muddati yakuni'), muddatli: s2('Истекает срочный трудовой договор', 'Muddatli mehnat shartnomasi tugaydi'), tatil: s2('Приказ об отпуске', 'Ta’til buyrug‘i'),
+	grafik: s2('График отпусков на {Y} год', '{Y}-yil ta’tillar jadvali'), shtat: s2('Штатное расписание на {Y} год', '{Y}-yil shtat jadvali'), tibbiy: s2('Периодический медосмотр', 'Davriy tibbiy ko‘rik'),
+	boshatish: s2('Приказ об увольнении и запись в ЕНСТ', 'Bo‘shatish buyrug‘i va my.mehnat.uz yozuvi'),
+};
+const ktNom = h => Lo(KTUR[h.tur]).replace('{Y}', keyingiYil());
+const KTUR_IZOH = {
+	enst: s2('Срок — 5 рабочих дней с даты договора', 'Muddat — shartnoma sanasidan 5 ish kuni'), sinov: s2('Решение клиента до окончания срока', 'Mijoz qarori muddat tugaguncha'),
+	muddatli: s2('Продлить или уведомить о прекращении', 'Uzaytirish yoki tugatish haqida ogohlantirish'), tatil: s2('Приказ и уведомление сотрудника', 'Buyruq va xodimni ogohlantirish'),
+	grafik: s2('Утвердить до начала года', 'Yil boshigacha tasdiqlash'), shtat: s2('Утвердить до начала года', 'Yil boshigacha tasdiqlash'), tibbiy: s2('Записать сотрудников и собрать заключения', 'Xodimlarni yozish va xulosalarni yig‘ish'),
+	qabul: s2('В день выхода на работу', 'Ishga chiqqan kuni'), boshatish: s2('В день увольнения', 'Bo‘shatilgan kuni'),
+};
+
+/* ---------- Vakansiya: haq, to'lov grafigi, kafolat ---------- */
+const vakM = v => topM(v.mijoz);
+const haqK = v => v.fiks || Math.round(v.oklad * vakM(v).stavka / 100 / 1000) * 1000; // bir nomzod uchun agentlik haqi
+const avansK = v => Math.round(haqK(v) * v.avansF / 100 / 1000) * 1000;
+const nomV = v => db.nomzodlar.filter(n => n.vak === v.id);
+const bandV = v => nomV(v).filter(n => ISHDA.includes(n.bosqich)).length;
+const bosV = v => Math.max(0, v.soni - bandV(v));
+const pullik = v => nomV(v).filter(n => !n.kafolat && BOSHLADI.includes(n.bosqich));
+const kafTugash = n => kunQosh(n.chiqish, vakM(topV(n.vak)).kafolat);
+const kafKut = v => Math.max(0, nomV(v).filter(n => n.bosqich === 'ketdi' && n.kafolatda).length - nomV(v).filter(n => n.kafolat).length); // kafolat bo'yicha almashtirish kutilmoqda
+const faolV = v => v.holat === 'ochiq';
+const ochiqKun = v => -kunFarq(v.ochildi);
+const voronkaV = v => nomV(v).filter(n => OCHIQ_B.includes(n.bosqich));
+const tolS = v => yig(v.tol, t => t.summa);
+function grafikV(v) {
+	const h = haqK(v), av = avansK(v);
+	const q = [{ n: 'avans', sana: kunQosh(v.ochildi, 3), summa: av * v.soni }];
+	for (const n of sortD(pullik(v), 'chiqish')) q.push({ n: 'qoldiq', nom: n.id, sana: kunQosh(n.chiqish, 5), summa: h - av });
+	let p = tolS(v);
+	return q.map(g => { const t = Math.min(p, g.summa); p -= t; return Object.assign(g, { qol: g.summa - t, farq: kunFarq(g.sana), v: v.id, mijoz: v.mijoz }); });
+}
+const qoldiV = v => yig(grafikV(v), g => g.qol);
+const shartV = v => yig(grafikV(v), g => g.summa);
+/* ---------- Kadr abonent to'lovlari ---------- */
+function kadrGrafik(c) {
+	if (!c.kadr) return [];
+	return oylar().slice().reverse().map(oy => { const tol = yig(c.ktol.filter(t => t.oy === oy), t => t.summa), sana2 = oy + '-10'; return { n: 'kadr', oy, sana: sana2, summa: c.kadr.oylik, qol: Math.max(0, c.kadr.oylik - tol), farq: kunFarq(sana2), mijoz: c.id }; });
+}
+const vakMij = c => db.vakansiyalar.filter(v => v.mijoz === c.id);
+const mijGrafik = c => vakMij(c).flatMap(grafikV).concat(kadrGrafik(c));
+const kutilmoqda = (gl) => yig(gl, g => g.qol);
+const kechikkan = gl => gl.filter(g => g.qol >= 1 && g.farq < 0);
+const hammaGrafik = () => db.mijozlar.flatMap(mijGrafik);
+function tolovBelgi(gl) {
+	const kut = gl.filter(g => g.qol >= 1);
+	if (!kut.length) return `<span class="b ya">${L('Оплачено', 'To‘langan')}</span>`;
+	const kech = kechikkan(gl);
+	if (kech.length) { const k = Math.max(...kech.map(g => -g.farq)), av = kech.some(g => g.n === 'avans'); return `<span class="b qi">${av ? L('Аванс', 'Avans') : kech[0].n === 'kadr' ? L('Абонплата', 'Abonent to‘lov') : L('Остаток', 'Qoldiq')}: ${L('просрочено', 'kechikdi')} ${kunN(k)}</span>`; }
+	const keyingi = sortD(kut, 'sana')[0];
+	return `<span class="b sa">${keyingi.n === 'avans' ? L('Ожидается аванс', 'Avans kutilmoqda') : keyingi.n === 'kadr' ? L('Абонплата', 'Abonent to‘lov') : L('Остаток', 'Qoldiq')}: ${sanaQ(keyingi.sana)}</span>`;
+}
+const grafikNom = g => g.n === 'avans' ? L('Аванс', 'Avans') : g.n === 'kadr' ? L('Абонплата за ', 'Abonent to‘lov: ') + oyNom(g.oy).toLowerCase() : L('Остаток: ', 'Qoldiq: ') + enm(topN(g.nom).ism);
+const pulKorar = () => ui.rol === 'rahbar' || ui.rol === 'buxgalter';
+const foydaKorar = pulKorar;
+const voronkaKorar = () => ui.rol === 'rahbar' || ui.rol === 'rekruter';
+const kadrKorar = () => ui.rol === 'rahbar' || ui.rol === 'kadr';
+
+/* ---------- Kadr vazifalari ---------- */
+const hFarq = h => kunFarq(h.muddat);
+const hHol = h => h.holat === 'bajarildi' ? 'tayyor' : hFarq(h) < 0 ? 'kech' : hFarq(h) <= 3 ? 'yaqin' : 'reja';
+const HHOL = { tayyor: s2('Выполнено', 'Bajarildi'), kech: s2('Просрочено', 'Muddati o‘tdi'), yaqin: s2('Срок скоро', 'Muddat yaqin'), reja: s2('По плану', 'Reja bo‘yicha') };
+const HHOL_B = { tayyor: 'ya', kech: 'qi', yaqin: 'sa', reja: '' };
+function hBelgi(h) {
+	const k = hHol(h), f = hFarq(h);
+	const ost = k === 'kech' ? ` ${kunN(-f)}` : k === 'yaqin' || k === 'reja' ? ` · ${nisbiy(h.muddat)}` : h.bajarildi ? ` ${sana(h.bajarildi)}` : '';
+	return `<span class="b ${HHOL_B[k]}">${Lo(HHOL[k])}${ost}</span>`;
+}
+
+/* ---------- Pul harakati (kassa) ---------- */
+const bonus = n => Math.round(haqK(topV(n.vak)) * db.bonusF / 100);
+const maoshJami = () => yig(db.xodimlar, x => x.maosh || 0);
+function ishgaChiqqan(m) { return db.nomzodlar.filter(n => !n.kafolat && BOSHLADI.includes(n.bosqich) && n.chiqish && oyKey(n.chiqish) === m && n.chiqish <= db.bugun); }
+function harakatlar() {
+	const r = [];
+	for (const v of db.vakansiyalar) for (const t of v.tol) r.push({ sana: t.sana, kir: t.summa, m: `${v.id}: ${vakM(v).nom} — ${t.tur === 'avans' ? L('аванс', 'avans') : L('остаток', 'qoldiq')}`, h: '#/vakansiyalar/' + v.id });
+	for (const c of db.mijozlar) for (const t of c.ktol) r.push({ sana: t.sana, kir: t.summa, m: `${c.nom} — ${L('абонплата за ', 'abonent to‘lov: ')}${oyNom(t.oy).toLowerCase()}`, h: '#/mijozlar/' + c.id });
+	for (const x of db.xarajat) if (x.sana <= db.bugun) r.push({ sana: x.sana, chiq: x.summa, m: (x.vak ? x.vak + ': ' : '') + (x.izoh ? Lo(x.izoh) : Lo(XTUR[x.tur])), h: x.vak ? '#/vakansiyalar/' + x.vak : null });
+	for (const m of oylar().slice(1)) { // o'tgan oy maoshi va bonuslari keyingi oyning 5-sanasida
+		const p = m.split('-'), d = new Date(Date.UTC(+p[0], +p[1], 5)).toISOString().slice(0, 10);
+		if (d <= db.bugun) r.push({ sana: d, chiq: maoshJami() + yig(ishgaChiqqan(m), bonus), m: L('Зарплата и премии за ', 'Maosh va bonuslar: ') + oyNom(m).toLowerCase() });
+	}
+	return r.sort((a, b) => a.sana < b.sana ? 1 : a.sana > b.sana ? -1 : 0);
+}
+const kassa = () => db.kassaBosh + yig(harakatlar(), x => (x.kir || 0) - (x.chiq || 0));
+
+/* ---------- Oylik hisob ---------- */
+function oyHisob(m) {
+	const ish = ishgaChiqqan(m);
+	const xar = db.xarajat.filter(x => oyKey(x.sana) === m && x.sana <= db.bugun);
+	const har = harakatlar().filter(x => oyKey(x.sana) === m);
+	const mij = db.mijozlar.map(c => {
+		const ic = ish.filter(n => topV(n.vak).mijoz === c.id);
+		const podbor = yig(ic, n => haqK(topV(n.vak))), kadr = c.kadr ? c.kadr.oylik : 0;
+		const tog = yig(xar.filter(x => x.vak && topV(x.vak).mijoz === c.id), x => x.summa), bon = yig(ic, bonus);
+		return { c, ish: ic, podbor, kadr, tushum: podbor + kadr, tog, bon, foyda: podbor + kadr - tog - bon };
+	});
+	const rek = rekruterlar().map(x => {
+		const ir = ish.filter(n => topV(n.vak).rek === x.id);
+		const tushum = yig(ir, n => haqK(topV(n.vak))), tog = yig(xar.filter(q => q.vak && topV(q.vak).rek === x.id), q => q.summa), bon = yig(ir, bonus);
+		return { x, ish: ir, tushum, tog, bon, maosh: x.maosh, foyda: tushum - tog - bon - x.maosh };
+	});
+	const podbor = yig(mij, q => q.podbor), kadr = yig(mij, q => q.kadr), tushum = podbor + kadr;
+	const tog = yig(xar.filter(x => x.vak), x => x.summa), bon = yig(ish, bonus), maosh = maoshJami();
+	const umumiyX = xar.filter(x => !x.vak), umumiy = yig(umumiyX, x => x.summa) + maosh;
+	const tarkib = {}; for (const k of Object.keys(XTUR)) tarkib[k] = yig(xar.filter(x => x.tur === k), x => x.summa);
+	return { m, ish, xar, har, mij, rek, podbor, kadr, tushum, tog, bon, maosh, umumiy, xarajat: tog + bon + umumiy, sof: tushum - tog - bon - umumiy, tarkib, kirim: yig(har, x => x.kir || 0), chiqim: yig(har, x => x.chiq || 0) };
+}
+/* ---------- Rekruter: yuklama va natija ---------- */
+function rekStat(id, m) {
+	const vl = db.vakansiyalar.filter(v => v.rek === id), faol = vl.filter(faolV);
+	const nl = db.nomzodlar.filter(n => topV(n.vak).rek === id);
+	const voq = (k, b) => nl.filter(n => n.voqea.some(q => (!m || oyKey(q.sana) === m) && q.k === k && (!b || q.b === b))).length;
+	const ish = nl.filter(n => !n.kafolat && BOSHLADI.includes(n.bosqich) && n.chiqish <= db.bugun && (!m || oyKey(n.chiqish) === m));
+	const javob = voq('javob'), orinlar = yig(faol, bosV);
+	const yopish = ish.map(n => kunOrasi(topV(n.vak).ochildi, n.chiqish));
+	const ketdi = nl.filter(n => n.bosqich === 'ketdi' && n.kafolatda && (!m || oyKey(n.ketdi) === m)).length;
+	return {
+		vak: faol.length, orinlar, yuklama: orinlar / db.norma * 100, voronka: nl.filter(n => OCHIQ_B.includes(n.bosqich)).length,
+		javob, suhbat: voq('b', 'suhbat'), mijoz: voq('b', 'mijoz'), taklif: voq('b', 'taklif'), chiqdi: ish.length, ketdi,
+		konv: javob ? ish.length / javob * 100 : 0, yopish: yopish.length ? Math.round(yig(yopish, x => x) / yopish.length) : 0,
+		tushum: yig(ish, n => haqK(topV(n.vak))), kafolatda: nl.filter(n => n.bosqich === 'sinov').length,
+	};
+}
+const voronkaSon = nl => BOSQ_T.map(b => [b, nl.filter(n => n.bosqich === b).length]);
+
+/* ---------- Belgilar (ikon, Lucide uslubida) ---------- */
+const IK = {
+	panel: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+	vakansiya: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/>',
+	nomzod: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+	mijoz: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+	hujjat: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
+	tolov: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+	rekruter: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>',
+	hisobot: '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/>',
+	javob: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>',
+	kalendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+	kafolat: '<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+	chiq: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+	qosh: '<path d="M12 5v14M5 12h14"/>', ong: '<path d="m9 6 6 6-6 6"/>', chap: '<path d="m15 6-6 6 6 6"/>',
+	ogoh: '<path d="M10.3 3.9 2.4 17.5a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>',
+	soat: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', ha: '<path d="m5 12 5 5L20 7"/>', yop: '<path d="M6 6l12 12M18 6 6 18"/>',
+	izla: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+	yana: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
+	tush: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
+	pul: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+	pauza: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+};
+const ik = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IK[n] || ''}</svg>`;
+
+/* ---------- Yo'l (hash) ---------- */
+const BOLIM = {
+	panel: { n: s2('Панель', 'Panel'), i: 'panel', h: '#/panel' }, ishim: { n: s2('Мой день', 'Mening kunim'), i: 'panel', h: '#/ishim' },
+	vakansiyalar: { n: s2('Вакансии', 'Vakansiyalar'), i: 'vakansiya', h: '#/vakansiyalar' }, nomzodlar: { n: s2('Кандидаты', 'Nomzodlar'), i: 'nomzod', h: '#/nomzodlar' },
+	mijozlar: { n: s2('Клиенты', 'Mijozlar'), i: 'mijoz', h: '#/mijozlar' }, kadr: { n: s2('Кадровые документы', 'Kadr hujjatlari'), i: 'hujjat', h: '#/kadr' },
+	tolovlar: { n: s2('Оплаты', 'To‘lovlar'), i: 'tolov', h: '#/tolovlar' }, rekruterlar: { n: s2('Рекрутеры', 'Rekruterlar'), i: 'rekruter', h: '#/rekruterlar' },
+	hisobot: { n: s2('Отчёт за месяц', 'Oylik hisobot'), i: 'hisobot', h: '#/hisobot' },
+};
+const NAV = {
+	rahbar: ['panel', 'vakansiyalar', 'nomzodlar', 'mijozlar', 'kadr', 'tolovlar', 'rekruterlar', 'hisobot'],
+	rekruter: ['ishim', 'nomzodlar', 'vakansiyalar', 'mijozlar'],
+	kadr: ['kadr', 'mijozlar'],
+	buxgalter: ['tolovlar', 'mijozlar', 'vakansiyalar', 'hisobot'],
+};
+const RUXSAT = NAV;
+function yol() {
+	const h = (location.hash || '').replace(/^#\/?/, '');
+	const [yo, tab] = h.split('?'); const [bol, arg] = yo.split('/');
+	return { bol: bol || '', arg: arg ? decodeURIComponent(arg) : '', tab: tab || '' };
+}
+const boshSahifa = () => BOLIM[NAV[ui.rol][0]].h;
+const menV = vl => ui.rol === 'rekruter' ? vl.filter(v => v.rek === ui.kim) : vl;
+const menN = nl => ui.rol === 'rekruter' ? nl.filter(n => topV(n.vak).rek === ui.kim) : nl;
+function navSon(k) {
+	if (k === 'nomzodlar') return menN(db.nomzodlar).filter(n => n.bosqich === 'javob').length;
+	if (k === 'vakansiyalar') return ui.rol === 'buxgalter' ? 0 : yig(menV(db.vakansiyalar), kafKut);
+	if (k === 'kadr') return db.kadr.filter(h => ['kech', 'yaqin'].includes(hHol(h))).length;
+	if (k === 'tolovlar') return kechikkan(hammaGrafik()).length;
+	return 0;
+}
+
+/* ---------- Qobiq ---------- */
+const BREND = 'ABRAMYAN HR GROUP';
+const tilTugma = () => `<div class="til" role="group" aria-label="${L('Язык', 'Til')}"><button type="button" data-a="til" data-t="ru" aria-pressed="${ui.til === 'ru'}" lang="ru">Русский</button><button type="button" data-a="til" data-t="uz" aria-pressed="${ui.til === 'uz'}" lang="uz">O‘zbekcha</button></div>`;
+const NAMUNA = () => `<div class="namuna" role="note">${L('Демо-версия — данные для примера', 'Namuna — ma’lumotlar misol uchun')}</div>`;
+function qobiq(ich, y) {
+	const nav = NAV[ui.rol], r = ROL[ui.rol];
+	const havola = k => { const b = BOLIM[k], s = navSon(k); return `<a href="${b.h}" ${k === y.bol ? 'aria-current="page"' : ''}>${ik(b.i)}<span>${Lo(b.n)}</span>${s ? `<span class="son">${s}</span>` : ''}</a>`; };
+	const pastN = nav.length > 5 ? nav.slice(0, 4) : nav;
+	return `${NAMUNA()}
+<aside class="yon"><div class="belgi"><b>${BREND}</b><span>${L('Подбор персонала · кадры', 'Xodim tanlash · kadrlar')}</span></div>
+<nav aria-label="${L('Разделы', 'Bo‘limlar')}">${nav.map(havola).join('')}</nav>
+<div class="oxir"><div class="kim"><b>${esc(ism(ui.kim))}</b>${ui.rol !== 'rahbar' ? Lo(r.n) : L('Все разделы', 'Hamma bo‘limlar')}</div>${tilTugma()}<button class="chiq" type="button" data-a="chiqish">${ik('chiq')}${L('Сменить роль', 'Rolni almashtirish')}</button></div></aside>
+<header class="tepa"><b>ABRAMYAN HR</b><span class="rolb">${Lo(r.n)}</span><div class="ong"><button class="tilb" type="button" data-a="til" data-t="${ui.til === 'uz' ? 'ru' : 'uz'}" aria-label="${ui.til === 'uz' ? 'Переключить на русский' : 'O‘zbek tiliga o‘tish'}">${ui.til === 'uz' ? 'RU' : 'UZ'}</button><button class="chiq" type="button" data-a="chiqish" aria-label="${L('Сменить роль', 'Rolni almashtirish')}">${ik('chiq')}</button></div></header>
+<main class="sahifa" id="asosiy">${ich}<div class="pastki"><span>${L('Демо-версия — данные для примера. Компании-клиенты, кандидаты, зарплаты и суммы придуманы.', 'Namuna — ma’lumotlar misol uchun. Mijoz-kompaniyalar, nomzodlar, maoshlar va summalar o‘ylab topilgan.')}</span><button class="hav" type="button" data-a="qayta">${L('Начать демо заново', 'Namunani boshidan boshlash')}</button></div></main>
+<nav class="past" aria-label="${L('Разделы', 'Bo‘limlar')}">${pastN.map(havola).join('')}${nav.length > 5 ? `<button type="button" data-a="yana">${ik('yana')}<span>${L('Ещё', 'Yana')}</span></button>` : ''}</nav>`;
+}
+
+/* ---------- Kirish ---------- */
+const KIMLAR = { rahbar: 'r1', rekruter: 'k1', kadr: 'd1', buxgalter: 'b1' };
+const rolNom = k => { const x = topXo(KIMLAR[k]); return Lo(ROL[k].n) + (x.ism ? ' — ' + enm(x.ism) : ''); };
+function kirishHTML() {
+	let ich;
+	if (ui.tanlov) {
+		const r = ROL[ui.tanlov], x = topXo(KIMLAR[ui.tanlov]);
+		ich = `<h1>${rolNom(ui.tanlov)}</h1><p class="izoh">${Lo(r.d)}</p>
+<form class="pinq" data-f="pin" autocomplete="off">
+<label class="may"><span>${L('PIN-код', 'PIN kod')}</span><input class="in" id="pin" name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="pinx" required></label>
+<div class="xato" id="pinx" role="alert">${ui.pinXato ? L('Неверный PIN. PIN для демо указан ниже.', 'PIN noto‘g‘ri. Namuna uchun PIN pastda yozilgan.') : ''}</div>
+<button class="t a keng" type="submit">${L('Войти', 'Kirish')}</button>
+<p class="yord" style="text-align:center">${L('PIN для демо', 'Namuna uchun PIN')}: <b>${x.pin}</b></p>
+</form><p style="text-align:center;margin-top:14px"><button class="hav" type="button" data-a="rolOrqa">${L('Выбрать другую роль', 'Boshqa rolni tanlash')}</button></p>`;
+	} else {
+		ich = `<h1>${L('Кто входит?', 'Kim sifatida kirasiz?')}</h1><p class="izoh">${L('Каждый сотрудник видит только разделы, нужные для его работы.', 'Har bir xodim faqat o‘z ishiga kerakli bo‘limlarni ko‘radi.')}</p>
+<div class="rollar">${Object.keys(ROL).map(k => { const r = ROL[k], x = topXo(KIMLAR[k]); return `<button class="rol" type="button" data-a="rolTanla" data-r="${k}"><span class="dum">${ik(r.i)}</span><span><span class="n">${rolNom(k)}</span><span class="d">${Lo(r.d)}</span></span><span class="pin-t">PIN <b>${x.pin}</b></span></button>`; }).join('')}</div>`;
+	}
+	return `${NAMUNA()}<div class="kirish"><div class="belgi"><b>${BREND}</b><span>${L('Клиенты и вакансии, кандидаты, рекрутеры, кадровые документы, оплаты и прибыль', 'Mijozlar va vakansiyalar, nomzodlar, rekruterlar, kadr hujjatlari, to‘lovlar va foyda')}</span></div>${tilTugma()}
+<div class="quti">${ich}</div>
+<p class="ost">${L('Демо-версия — данные для примера. Компании, имена и суммы придуманы.', 'Namuna — ma’lumotlar misol uchun. Kompaniyalar, ismlar va summalar o‘ylab topilgan.')} <button class="hav" type="button" data-a="qayta">${L('Начать заново', 'Boshidan boshlash')}</button></p></div>`;
+}
+
+/* ---------- Umumiy bo'laklar ---------- */
+const boshq = (s, ost, ong) => `<div class="bosh"><div><h1>${s}</h1>${ost ? `<div class="ost">${ost}</div>` : ''}</div>${ong ? `<div class="ong">${ong}</div>` : ''}</div>`;
+const orqa = (h, n) => `<a class="orqa" href="${h}">${ik('chap')}${n}</a>`;
+function yorliq(asos, joriy, royxat) { // royxat: [kalit, nom, son, qizil?]
+	return `<div class="yor" role="tablist">${royxat.map(([k, n, s, q]) => `<a role="tab" href="${asos}${k ? '?' + k : ''}" aria-current="${joriy === k}">${n}${s != null ? `<span class="son${q && s ? ' qi' : ''}">${s}</span>` : ''}</a>`).join('')}</div>`;
+}
+const izlash = y => `<div class="izl">${ik('izla')}<input class="in" type="search" data-q placeholder="${y}" aria-label="${y}"></div>`;
+const bosh_yoq = m => `<div class="bosh-yoq">${m}</div>`;
+const qadam = (tart, nom, hoz) => { const i = tart.indexOf(hoz); return `<div class="qadam" aria-label="${L('Этап', 'Bosqich')}">${tart.map((k, j) => `<span class="${j < i ? 'ot' : j === i ? 'hoz' : ''}">${Lo(nom[k])}</span>`).join('')}</div>`; };
+const kpi = (y, q, birlik, p, sinf, h) => `<${h ? `a href="${h}"` : 'div'} class="kp"><div class="y">${y}</div><div class="q">${q}${birlik ? ` <small>${birlik}</small>` : ''}</div>${p ? `<div class="p ${sinf || ''}">${p}</div>` : ''}</${h ? 'a' : 'div'}>`;
+const kpiSom = (y, n, p, sinf, h) => kpi(y, mln(n), SOM(), p, sinf, h);
+function gor(qatorlar, shakl) { // [nom, qiymat, sinf?]
+	const eng = Math.max(1, ...qatorlar.map(q => Math.abs(q[1])));
+	return `<div class="gor">${qatorlar.map(q => `<div class="q"><span>${q[0]}</span><div class="yol"><i class="${q[2] || (q[1] < 0 ? 'qi' : '')}" style="width:${Math.max(q[1] !== 0 ? 2 : 0, Math.round(Math.abs(q[1]) / eng * 100))}%"></i></div><b>${shakl(q[1])}</b></div>`).join('')}</div>`;
+}
+const etHTML = r => r.length ? `<div class="et">${r.map(x => `<a href="${x.h}"><span class="nuq ${x.d}">${ik(x.i)}</span><span><b>${x.s}</b><span>${x.m}</span></span><span class="uq">${ik('ong')}</span></a>`).join('')}</div>` : bosh_yoq(L('Сейчас нет дел, требующих внимания.', 'Hozircha e’tibor talab qiladigan ish yo‘q.'));
+const csvT = (k, m) => `<div class="ong"><button class="t k" type="button" data-a="csv" data-h="${k}"${m ? ` data-m="${m}"` : ''}>${ik('tush')}<span>Excel (CSV)</span></button></div>`;
+const tbl = (bosh, qatorlar) => `<div class="jw"><table class="j tel"><thead><tr>${bosh.map(b => `<th${b[1] ? ' class="r"' : ''}>${b[0]}</th>`).join('')}</tr></thead><tbody>${qatorlar.join('')}</tbody></table></div>`;
+const td = (y, q, r) => `<td${r ? ' class="r"' : ''} data-y="${esc(y)}">${q}</td>`;
+
+/* ===== ilova2.js ===== */
+/* 2-qism: sahifalar (faqat HTML qaytaradi, holatni o'zgartirmaydi). */
+
+const kassir = () => ui.rol === 'rahbar' || ui.rol === 'buxgalter';
+const vTahrir = v => ui.rol === 'rahbar' || (ui.rol === 'rekruter' && v.rek === ui.kim);
+const lavH = v => esc(Lo(v.lav));
+const qidV = v => esc(Til.qid([v.id, v.lav.ru, v.lav.uz, vakM(v).nom, topXo(v.rek).ism].join(' ')));
+
+/* ---------- Diqqat ro'yxati ---------- */
+// o: { rek: faqat shu rekruter }
+function diqqat(o) {
+	o = o || {};
+	const r = [], R = ui.rol, pk = pulKorar(), vk = voronkaKorar(), kk = kadrKorar() && !o.rek;
+	const vl = db.vakansiyalar.filter(v => !o.rek || v.rek === o.rek);
+	if (pk && !o.rek) for (const g of hammaGrafik()) {
+		if (g.qol < 1) continue;
+		const c = topM(g.mijoz), h = g.v ? '#/vakansiyalar/' + g.v : '#/mijozlar/' + c.id;
+		const nom = g.n === 'avans' ? L('аванс', 'avans') : g.n === 'kadr' ? L('абонплата', 'abonent to‘lov') : L('остаток', 'qoldiq');
+		if (g.farq < 0) r.push({ d: 'qi', i: 'pul', s: `${esc(c.nom)}: ${nom} ${som(g.qol)} — ${L('просрочено', 'kechikdi')} ${kunN(-g.farq)}`, m: `${g.v ? g.v + ' · ' : ''}${g.n === 'qoldiq' ? enm(topN(g.nom).ism) + ' · ' : ''}${enm(c.vakil)}, ${esc(c.tel)}`, h, o: 1 });
+		else if (g.farq <= 3) r.push({ d: 'ko', i: 'pul', s: `${esc(c.nom)}: ${nom} ${som(g.qol)} — ${L('срок', 'muddat')} ${nisbiy(g.sana)}`, m: `${g.v ? g.v + ' · ' : ''}${enm(c.vakil)}, ${esc(c.tel)}`, h, o: 12 });
+	}
+	if (vk) for (const v of vl) {
+		const c = vakM(v), h = '#/vakansiyalar/' + v.id;
+		if (kafKut(v)) { const n = sortD(nomV(v).filter(x => x.bosqich === 'ketdi' && x.kafolatda), 'ketdi', 1)[0]; r.push({ d: 'qi', i: 'kafolat', s: `${v.id}: ${L('замена по гарантии', 'kafolat bo‘yicha almashtirish')} — ${esc(c.nom)}`, m: `${enm(n.ism)} ${L('ушёл', 'ketdi')} ${sana(n.ketdi)} · ${lavH(v)} · ${L('повторный счёт не выставляется', 'qayta hisob chiqarilmaydi')}`, h, o: 2 }); }
+		if (!faolV(v)) continue;
+		const yangi = nomV(v).filter(n => n.bosqich === 'javob' && kunFarq(n.sana) <= -2);
+		if (yangi.length) r.push({ d: 'sa', i: 'javob', s: `${v.id}: ${yangi.length} ${L('откл. ждут разбора больше 2 дней', 'ta javob 2 kundan ortiq ko‘rilmagan')}`, m: `${lavH(v)} · ${esc(c.nom)} · ${esc(ism(v.rek))}`, h: '#/nomzodlar?javob', o: 9 });
+		const kuch = nomV(v).filter(n => ['mijoz', 'taklif', 'chiqish'].includes(n.bosqich)).length;
+		if (ochiqKun(v) > 30 && !kuch && bosV(v)) r.push({ d: 'sa', i: 'vakansiya', s: `${v.id}: ${L('открыта', 'ochiq')} ${kunN(ochiqKun(v))}, ${L('у клиента нет кандидатов', 'mijozda nomzod yo‘q')}`, m: `${lavH(v)} · ${esc(c.nom)} · ${esc(ism(v.rek))}`, h, o: 8 });
+		else if (!voronkaV(v).length && bosV(v)) r.push({ d: 'ko', i: 'vakansiya', s: `${v.id}: ${L('в воронке нет кандидатов', 'voronkada nomzod yo‘q')}`, m: `${lavH(v)} · ${esc(c.nom)} · ${L('открыта', 'ochilgan')} ${sana(v.ochildi)}`, h, o: 13 });
+	}
+	if (vk) for (const n of db.nomzodlar) {
+		const v = topV(n.vak); if (o.rek && v.rek !== o.rek) continue;
+		const c = vakM(v), h = '#/nomzodlar/' + n.id, kim = `${lavH(v)} · ${esc(c.nom)}`;
+		if ((n.bosqich === 'suhbat' || n.bosqich === 'mijoz') && n.uchr && kunFarq(n.uchr) >= 0 && kunFarq(n.uchr) <= 1) r.push({ d: 'ko', i: 'kalendar', s: `${n.bosqich === 'mijoz' ? L('Интервью у клиента', 'Mijoz suhbati') : L('Интервью', 'Suhbat')} ${nisbiy(n.uchr)}: ${enm(n.ism)}`, m: kim + ` · ${esc(n.tel)}`, h, o: 5 });
+		if (n.bosqich === 'taklif' && kunFarq(n.oxirgi) <= -3) r.push({ d: 'sa', i: 'soat', s: `${enm(n.ism)}: ${L('оффер без ответа', 'taklifga javob yo‘q')} ${kunN(-kunFarq(n.oxirgi))}`, m: kim, h, o: 6 });
+		if (n.bosqich === 'chiqish' && kunFarq(n.chiqish) <= 1) r.push({ d: kunFarq(n.chiqish) < 0 ? 'qi' : 'ko', i: 'kalendar', s: `${enm(n.ism)}: ${L('выход на работу', 'ishga chiqish')} ${nisbiy(n.chiqish)}`, m: kim + ' · ' + L('подтвердите выход', 'chiqqanini tasdiqlang'), h, o: 4 });
+		if (n.bosqich === 'sinov') { const f = kunFarq(kafTugash(n)); if (f <= 10) r.push({ d: 'ko', i: 'kafolat', s: `${enm(n.ism)}: ${L('испытательный срок заканчивается', 'sinov muddati tugaydi')} ${nisbiy(kafTugash(n))}`, m: kim + ' · ' + L('узнайте решение клиента', 'mijoz qarorini bilib oling'), h, o: 7 }); }
+	}
+	if (kk) for (const q of db.kadr) {
+		const k = hHol(q); if (k !== 'kech' && k !== 'yaqin') continue;
+		r.push({ d: k === 'kech' ? 'qi' : 'sa', i: 'hujjat', s: `${esc(topM(q.mijoz).nom)}: ${esc(ktNom(q))}`, m: `${q.xodim ? enm(q.xodim) : L('все сотрудники', 'barcha xodimlar')} · ${L('срок', 'muddat')} ${sana(q.muddat)} (${k === 'kech' ? L('просрочено ', 'kechikdi ') + kunN(-hFarq(q)) : nisbiy(q.muddat)})`, h: '#/kadr', o: k === 'kech' ? 3 : 10 });
+	}
+	const t = { qi: 0, sa: 1, ko: 2 };
+	return r.sort((a, b) => t[a.d] - t[b.d] || a.o - b.o);
+}
+
+/* ---------- Kartochkalar ---------- */
+function vKarta(v) {
+	const c = vakM(v), vor = voronkaV(v).length;
+	let bel = `<span class="b ${VHOL_B[v.holat]}">${Lo(VHOL[v.holat])}</span>`;
+	if (kafKut(v)) bel += `<span class="b qi">${L('Замена по гарантии', 'Kafolat bo‘yicha almashtirish')}</span>`;
+	if (pulKorar()) bel += tolovBelgi(grafikV(v));
+	return `<a class="el${kafKut(v) ? ' shosh' : ''}" href="#/vakansiyalar/${v.id}" data-s="${qidV(v)}"><div class="ust"><span class="id">${v.id}</span>${bel}</div><div class="nom">${lavH(v)}</div><div class="mat">${esc(c.nom)} · ${L('мест', 'o‘rin')}: ${bandV(v)}/${v.soni} · ${mlnS(v.oklad)} ${L('в мес.', 'oyiga')}</div><div class="pas"><span>${esc(ism(v.rek))}</span><span>${v.holat === 'yopildi' ? L('закрыта ', 'yopildi ') + sana(v.yopildi) : L('открыта ', 'ochiq: ') + kunN(ochiqKun(v))}</span>${voronkaKorar() && v.holat !== 'yopildi' ? `<span>${L('в воронке', 'voronkada')}: ${vor}</span>` : ''}${pulKorar() ? `<span class="ong">${mlnS(haqK(v))}${v.soni > 1 ? ' × ' + v.soni : ''}</span>` : ''}</div></a>`;
+}
+function nBelgi(n) {
+	let b = `<span class="b ${BOSQ_B[n.bosqich]}">${Lo(BOSQ[n.bosqich])}</span>`;
+	if (n.kafolat) b += `<span class="b">${L('Замена по гарантии', 'Kafolat almashtiruvi')}</span>`;
+	if ((n.bosqich === 'suhbat' || n.bosqich === 'mijoz') && n.uchr) b += `<span class="b ${kunFarq(n.uchr) <= 1 && kunFarq(n.uchr) >= 0 ? 'sa' : ''}">${ik('kalendar')}${sanaQ(n.uchr)}</span>`;
+	if (n.bosqich === 'javob' && kunFarq(n.sana) <= -2) b += `<span class="b sa">${L('ждёт', 'kutmoqda')} ${kunN(-kunFarq(n.sana))}</span>`;
+	if (n.bosqich === 'rad') b += `<span class="b">${Lo(RAD_KIM[n.radKim])}</span>`;
+	return b;
+}
+function nAmal(n) {
+	const v = topV(n.vak);
+	if (!vTahrir(v)) return '';
+	const t = (amal, nom, sinf, dis) => `<button class="t ${sinf || ''}" type="button" data-a="${amal}" data-id="${n.id}" ${dis ? 'disabled' : ''}>${nom}</button>`;
+	const rad = t('rad', L('Отказ', 'Rad etish'));
+	switch (n.bosqich) {
+		case 'javob': return `<div class="amal">${t('suhbatga', L('Пригласить на интервью', 'Suhbatga chaqirish'), 'a')}${rad}</div>`;
+		case 'suhbat': return `<div class="amal">${t('mijozga', L('Отправить клиенту', 'Mijozga yuborish'), 'a')}${rad}</div>`;
+		case 'mijoz': return `<div class="amal">${t('taklif', L('Клиент сделал оффер', 'Mijoz taklif berdi'), 'a')}${rad}</div>`;
+		case 'taklif': return `<div class="amal">${t('chiqishBelgila', L('Оффер принят: дата выхода', 'Taklif qabul qilindi: chiqish sanasi'), 'a', !bosV(v))}${rad}</div>`;
+		case 'chiqish': return `<div class="amal">${t('chiqdi', L('Вышел на работу', 'Ishga chiqdi'), 'a', kunFarq(n.chiqish) > 0)}${t('rad', L('Не вышел', 'Chiqmadi'))}</div>`;
+		case 'sinov': return `<div class="amal">${t('otdi', L('Прошёл испытательный срок', 'Sinovdan o‘tdi'), 'a', kunFarq(kafTugash(n)) > 14)}${t('ketdi', L('Ушёл на испытательном сроке', 'Sinov muddatida ketdi'))}</div>`;
+	}
+	return '';
+}
+function nKarta(n, amal) {
+	const v = topV(n.vak), c = vakM(v);
+	return `<div class="el${n.bosqich === 'ketdi' && n.kafolatda && kafKut(v) ? ' shosh' : ''}" data-s="${esc(Til.qid([n.id, n.ism, v.id, v.lav.ru, v.lav.uz, c.nom, n.tel].join(' ')))}"><div class="ust"><span class="id">${n.id}</span>${nBelgi(n)}</div><div class="nom"><a href="#/nomzodlar/${n.id}">${enm(n.ism)}</a></div><div class="mat">${lavH(v)} · ${esc(c.nom)}</div><div class="pas"><span>${Lo(MANBA[n.manba])}</span><span>${n.bosqich === 'sinov' ? L('гарантия до ', 'kafolat: ') + sana(kafTugash(n)) : n.bosqich === 'chiqish' ? L('выход ', 'chiqish: ') + sana(n.chiqish) : n.bosqich === 'ketdi' ? L('ушёл ', 'ketdi: ') + sana(n.ketdi) : L('отклик ', 'javob: ') + sana(n.sana)}</span>${n.maosh ? `<span>${mlnS(n.maosh)}</span>` : ''}${ui.rol !== 'rekruter' ? `<span>${esc(ism(v.rek))}</span>` : ''}</div>${amal === false ? '' : nAmal(n)}</div>`;
+}
+function mKarta(c) {
+	const vl = menV(vakMij(c)), faol = vl.filter(faolV);
+	let bel = (c.kadr ? ['podbor', 'kadr'] : ['podbor']).map(k => `<span class="b ${k === 'kadr' ? 'bi' : 'ko'}">${Lo(XIZ[k])}</span>`).join('');
+	if (pulKorar()) bel += tolovBelgi(mijGrafik(c));
+	const hk = db.kadr.filter(h => h.mijoz === c.id && h.holat === 'ochiq');
+	return `<a class="el" href="#/mijozlar/${c.id}" data-s="${esc(Til.qid([c.nom, c.soha.ru, c.soha.uz, c.vakil].join(' ')))}"><div class="ust">${bel}</div><div class="nom">${esc(c.nom)}</div><div class="mat">${esc(Lo(c.soha))}</div><div class="pas">${ui.rol !== 'kadr' ? `<span>${L('вакансий в работе', 'ishdagi vakansiya')}: ${faol.length}</span>` : ''}${c.kadr ? `<span>${L('сотрудников на сопровождении', 'kadr xizmatidagi xodim')}: ${c.kadr.xodim}</span>` : ''}${kadrKorar() && c.kadr ? `<span>${L('открытых задач', 'ochiq vazifa')}: ${hk.length}</span>` : ''}<span>${enm(c.vakil)}</span></div></a>`;
+}
+function hKarta(h) {
+	const c = topM(h.mijoz), k = hHol(h);
+	return `<div class="el${k === 'kech' ? ' shosh' : ''}" data-s="${esc(Til.qid([h.id, c.nom, h.xodim || '', KTUR[h.tur].ru, KTUR[h.tur].uz].join(' ')))}"><div class="ust"><span class="id">${h.id}</span>${hBelgi(h)}</div><div class="nom">${esc(ktNom(h))}</div><div class="mat">${esc(c.nom)} · ${h.xodim ? enm(h.xodim) : L('все сотрудники', 'barcha xodimlar')}</div><div class="pas"><span>${L('Срок', 'Muddat')}: ${sana(h.muddat)}</span><span>${Lo(KTUR_IZOH[h.tur])}</span>${h.nomzod && voronkaKorar() ? `<a href="#/nomzodlar/${h.nomzod}">${h.nomzod}</a>` : ''}</div>${kadrKorar() && h.holat === 'ochiq' ? `<div class="amal"><button class="t a" type="button" data-a="hujjatTayyor" data-id="${h.id}">${ik('ha')}${L('Выполнено', 'Bajarildi')}</button></div>` : ''}</div>`;
+}
+
+/* ---------- Rahbar paneli ---------- */
+function vPanel() {
+	const m = oylar()[0], h = oyHisob(m), faol = db.vakansiyalar.filter(faolV), gl = hammaGrafik();
+	const kut = kutilmoqda(gl), kech = kutilmoqda(kechikkan(gl)), sinov = db.nomzodlar.filter(n => n.bosqich === 'sinov').length;
+	const orin = yig(faol, bosV), kaf = yig(db.vakansiyalar, kafKut);
+	const vor = voronkaSon(db.nomzodlar);
+	const yaqinH = db.kadr.filter(q => q.holat === 'ochiq' && hFarq(q) <= 7).sort((a, b) => a.muddat < b.muddat ? -1 : 1);
+	return boshq(L('Панель', 'Panel'), `${L('Сегодня', 'Bugun')} ${sana(db.bugun)} · ${BREND}`, `<button class="t a" type="button" data-a="yangiVak">${ik('qosh')}${L('Новая вакансия', 'Yangi vakansiya')}</button>`) +
+		`<div class="kpi">${kpi(L('Вакансии в работе', 'Ishdagi vakansiyalar'), faol.length, L('шт.', 'ta'), `${L('свободных мест', 'bo‘sh o‘rin')}: ${orin}${kaf ? ' · ' + L('замены по гарантии', 'kafolat almashtiruvi') + ': ' + kaf : ''}`, kaf ? 'yom' : '', '#/vakansiyalar')}${kpi(`${L('Вышли на работу', 'Ishga chiqdi')}: ${oyNom(m).toLowerCase()}`, h.ish.length, L('чел.', 'kishi'), `${L('на испытательном сроке', 'sinov muddatida')}: ${sinov}`, '', '#/nomzodlar?sinov')}${kpiSom(L('Ожидается от клиентов', 'Mijozlardan kutilmoqda'), kut, kech ? `${L('просрочено', 'muddati o‘tgan')}: ${mlnS(kech)}` : L('всё в срок', 'hammasi muddatida'), kech ? 'yom' : 'yax', '#/tolovlar')}${kpiSom(`${L('Чистая прибыль', 'Sof foyda')}: ${oyNom(m).toLowerCase()}`, h.sof, `${L('выручка', 'tushum')} ${mlnS(h.tushum)}`, h.sof >= 0 ? 'yax' : 'yom', '#/hisobot')}</div>
+<div class="qator2"><div class="k"><div class="kb"><h2>${L('Требует внимания сегодня', 'Bugun e’tibor talab qiladi')}</h2></div>${etHTML(diqqat())}</div>
+<div><div class="k"><div class="kb"><h2>${L('Воронка кандидатов', 'Nomzodlar voronkasi')}</h2><div class="ong"><a href="#/nomzodlar">${L('Кандидаты', 'Nomzodlar')}</a></div></div>${gor(vor.map(([b, s]) => [Lo(BOSQ[b]), s, b === 'sinov' || b === 'otdi' ? 'ya' : '']), n => n + ' ' + L('чел.', 'kishi'))}<p class="yord" style="margin-top:8px">${L('Отказы', 'Rad etilgan')}: ${db.nomzodlar.filter(n => n.bosqich === 'rad').length} · ${L('ушли на испытательном сроке', 'sinovda ketgan')}: ${db.nomzodlar.filter(n => n.bosqich === 'ketdi').length}</p></div>
+<div class="k"><div class="kb"><h2>${L('Кадровые сроки на 7 дней', '7 kunlik kadr muddatlari')}</h2><div class="ong"><a href="#/kadr">${L('Все', 'Hammasi')}</a></div></div><div class="ry">${yaqinH.slice(0, 6).map(hKarta).join('') || bosh_yoq(L('Сроков на ближайшую неделю нет.', 'Yaqin haftada muddat yo‘q.'))}</div></div></div></div>
+<div class="qator2"><div class="k"><div class="kb"><h2>${L('Загрузка рекрутеров', 'Rekruterlar yuklamasi')}</h2><div class="ong"><a href="#/rekruterlar">${L('Подробно', 'Batafsil')}</a></div></div>${tbl([[L('Рекрутер', 'Rekruter')], [L('Вакансий', 'Vakansiya'), 1], [L('Мест', 'O‘rin'), 1], [L('В воронке', 'Voronkada'), 1], [L('Вышли', 'Chiqdi'), 1], [L('Загрузка', 'Yuklama'), 1]], rekruterlar().map(x => { const s = rekStat(x.id, m); return `<tr data-h="#/rekruterlar" class="bos"><td><b>${esc(ism(x.id))}</b></td>${td(L('Вакансий', 'Vakansiya'), s.vak, 1)}${td(L('Мест', 'O‘rin'), s.orinlar, 1)}${td(L('В воронке', 'Voronkada'), s.voronka, 1)}${td(L('Вышли', 'Chiqdi'), s.chiqdi, 1)}${td(L('Загрузка', 'Yuklama'), `<span class="b ${s.yuklama > 100 ? 'qi' : s.yuklama >= 80 ? 'sa' : 'ya'}">${foiz(s.yuklama)}</span>`, 1)}</tr>`; }))}<p class="yord" style="margin-top:8px">${L('Загрузка: свободные места в работе к норме', 'Yuklama: ishdagi bo‘sh o‘rinlar me’yorga nisbatan')} — ${db.norma} ${L('мест на рекрутера', 'o‘rin bir rekruterga')}.</p></div>
+<div class="k"><div class="kb"><h2>${L('Прибыль по клиентам', 'Mijozlar bo‘yicha foyda')}: ${oyNom(m).toLowerCase()}</h2><div class="ong"><a href="#/hisobot">${L('Отчёт', 'Hisobot')}</a></div></div>${gor(h.mij.filter(q => q.tushum || q.tog).sort((a, b) => b.foyda - a.foyda).map(q => [esc(q.c.nom), q.foyda]), mlnS)}</div></div>`;
+}
+
+/* ---------- Rekruter: mening kunim ---------- */
+function vIshim() {
+	const m = oylar()[0], s = rekStat(ui.kim, m), mv = db.vakansiyalar.filter(v => v.rek === ui.kim && v.holat !== 'yopildi');
+	const uchr = sortD(menN(db.nomzodlar).filter(n => (n.bosqich === 'suhbat' || n.bosqich === 'mijoz') && n.uchr && kunFarq(n.uchr) >= 0), 'uchr');
+	const yaqin = uchr.filter(n => kunFarq(n.uchr) <= 2);
+	return boshq(`${L('Здравствуйте', 'Salom')}, ${esc(ism(ui.kim))}`, `${L('Сегодня', 'Bugun')} ${sana(db.bugun)}`, `<button class="t a" type="button" data-a="yangiNomzod">${ik('qosh')}${L('Новый кандидат', 'Yangi nomzod')}</button>`) +
+		`<div class="kpi">${kpi(L('Мои вакансии', 'Vakansiyalarim'), s.vak, L('шт.', 'ta'), `${L('свободных мест', 'bo‘sh o‘rin')}: ${s.orinlar} · ${L('загрузка', 'yuklama')} ${foiz(s.yuklama)}`, s.yuklama > 100 ? 'yom' : '', '#/vakansiyalar')}${kpi(L('Кандидаты в воронке', 'Voronkadagi nomzodlar'), s.voronka, L('чел.', 'kishi'), `${L('новых откликов', 'yangi javob')}: ${menN(db.nomzodlar).filter(n => n.bosqich === 'javob').length}`, '', '#/nomzodlar')}${kpi(L('Интервью на 3 дня', '3 kunlik suhbatlar'), yaqin.length, L('шт.', 'ta'), `${L('сегодня', 'bugun')}: ${yaqin.filter(n => kunFarq(n.uchr) === 0).length}`, '', '#/nomzodlar?suhbat')}${kpi(`${L('Вышли на работу', 'Ishga chiqdi')}: ${oyNom(m).toLowerCase()}`, s.chiqdi, L('чел.', 'kishi'), `${L('на испытательном сроке', 'sinov muddatida')}: ${s.kafolatda}`, '', '#/nomzodlar?sinov')}</div>
+<div class="k"><div class="kb"><h2>${L('Дела на сегодня', 'Bugungi ishlar')}</h2></div>${etHTML(diqqat({ rek: ui.kim }))}</div>
+<div class="qator2"><div class="k"><div class="kb"><h2>${L('Ближайшие интервью', 'Yaqin suhbatlar')}</h2></div><div class="ry">${uchr.slice(0, 6).map(n => nKarta(n)).join('') || bosh_yoq(L('Интервью не назначены.', 'Suhbat belgilanmagan.'))}</div></div>
+<div class="k"><div class="kb"><h2>${L('Мои вакансии', 'Vakansiyalarim')}</h2><div class="ong"><a href="#/vakansiyalar">${L('Все', 'Hammasi')}</a></div></div><div class="ry">${mv.map(vKarta).join('') || bosh_yoq(L('Вакансий нет.', 'Vakansiya yo‘q.'))}</div></div></div>`;
+}
+
+/* ---------- Vakansiyalar ---------- */
+function vVakansiyalar(y) {
+	const hamma = menV(db.vakansiyalar), tab = y.tab;
+	const kafV = v => kafKut(v) > 0 || nomV(v).some(n => n.bosqich === 'sinov');
+	const r = (tab === 'kafolat' ? hamma.filter(kafV) : tab ? hamma.filter(v => v.holat === tab) : hamma.filter(faolV)).slice().sort((a, b) => kafKut(b) - kafKut(a) || (a.ochildi < b.ochildi ? -1 : 1));
+	return boshq(L('Вакансии', 'Vakansiyalar'), ui.rol === 'rekruter' ? L('Мои вакансии: от открытия до выхода кандидата и конца гарантии', 'Vakansiyalarim: ochilishidan nomzod chiqishi va kafolat tugashigacha') : L('Заявки клиентов на подбор: места, рекрутер, срок, гонорар и статус оплаты', 'Mijozlarning xodim tanlash buyurtmalari: o‘rinlar, rekruter, muddat, haq va to‘lov holati'), ui.rol === 'rahbar' ? `<button class="t a" type="button" data-a="yangiVak">${ik('qosh')}${L('Новая вакансия', 'Yangi vakansiya')}</button>` : '') +
+		yorliq('#/vakansiyalar', tab, [['', Lo(VHOL.ochiq), hamma.filter(faolV).length], ['pauza', Lo(VHOL.pauza), hamma.filter(v => v.holat === 'pauza').length], ['yopildi', Lo(VHOL.yopildi), hamma.filter(v => v.holat === 'yopildi').length], ['kafolat', L('Гарантия', 'Kafolat'), hamma.filter(kafV).length, true]]) +
+		izlash(L('Должность, клиент, рекрутер или номер', 'Lavozim, mijoz, rekruter yoki raqam')) +
+		`<div class="ry" data-ry>${r.map(vKarta).join('') || bosh_yoq(L('Вакансий нет.', 'Vakansiya yo‘q.'))}</div>`;
+}
+function tarixV(q) {
+	const n = q.n ? topN(q.n) : null;
+	switch (q.k) {
+		case 'ochildi': return L('Вакансия открыта', 'Vakansiya ochildi');
+		case 'yopildi': return L('Все места закрыты', 'Hamma o‘rinlar yopildi');
+		case 'pauza': return L('Поставлена на паузу по просьбе клиента', 'Mijoz iltimosi bilan to‘xtatildi');
+		case 'davom': return L('Работа возобновлена', 'Ish qayta boshlandi');
+		case 'kafolat': return L(`${n ? nm(n.ism) : ''} ушёл на испытательном сроке — открыта замена по гарантии`, `${n ? nm(n.ism) : ''} sinov muddatida ketdi — kafolat bo‘yicha almashtirish ochildi`);
+		case 'chiqdi': return L(`${n ? nm(n.ism) : ''} вышел на работу`, `${n ? nm(n.ism) : ''} ishga chiqdi`);
+		case 'tolov': return pulKorar() ? L('Оплата получена: ', 'To‘lov olindi: ') + som(q.s) : L('Оплата получена', 'To‘lov olindi');
+	}
+	return String(q.m || "");
+}
+function vVakansiya(id) {
+	const v = topV(id);
+	if (!v || (ui.rol === 'rekruter' && v.rek !== ui.kim)) return orqa('#/vakansiyalar', L('Вакансии', 'Vakansiyalar')) + bosh_yoq(L('Такой вакансии нет.', 'Bunday vakansiya yo‘q.'));
+	const c = vakM(v), pk = pulKorar(), gl = grafikV(v), ishda = sortD(nomV(v).filter(n => ISHDA.includes(n.bosqich) || n.bosqich === 'ketdi'), 'chiqish');
+	let tug = '';
+	if (vTahrir(v) && v.holat !== 'yopildi') tug += `<button class="t a" type="button" data-a="yangiNomzod" data-v="${v.id}">${ik('qosh')}${L('Добавить кандидата', 'Nomzod qo‘shish')}</button>`;
+	if (ui.rol === 'rahbar' && v.holat === 'ochiq') tug += `<button class="t" type="button" data-a="vakPauza" data-id="${v.id}">${ik('pauza')}${L('Пауза', 'To‘xtatish')}</button>`;
+	if (ui.rol === 'rahbar' && v.holat === 'pauza') tug += `<button class="t a" type="button" data-a="vakDavom" data-id="${v.id}">${L('Возобновить', 'Davom ettirish')}</button>`;
+	let eslat = '';
+	if (kafKut(v)) eslat += `<div class="eslat qi">${ik('kafolat')}<div><b>${L('Замена по гарантии', 'Kafolat bo‘yicha almashtirish')}.</b> ${L(`Кандидат ушёл на испытательном сроке (гарантия ${c.kafolat} дн.). Ищем замену — повторный счёт клиенту не выставляется, премия рекрутеру за замену не начисляется.`, `Nomzod sinov muddatida ketdi (kafolat ${c.kafolat} kun). O‘rniga nomzod izlanmoqda — mijozga qayta hisob chiqarilmaydi, almashtirish uchun rekruterga bonus yo‘q.`)}</div></div>`;
+	if (v.holat === 'pauza') eslat += `<div class="eslat">${ik('pauza')}<div>${L('Вакансия на паузе по просьбе клиента. Кандидаты сохранены.', 'Vakansiya mijoz iltimosi bilan to‘xtatilgan. Nomzodlar saqlangan.')}</div></div>`;
+	if (pk && kechikkan(gl).length) eslat += `<div class="eslat qi">${ik('pul')}<div><b>${L('Просрочена оплата', 'To‘lov kechikdi')}: ${som(kutilmoqda(kechikkan(gl)))}</b> · ${enm(c.vakil)}, ${esc(c.tel)}</div></div>`;
+	const tr = `<div class="k"><div class="tr"><div><span>${L('Клиент', 'Mijoz')}</span><b><a href="#/mijozlar/${c.id}">${esc(c.nom)}</a></b></div><div><span>${L('Рекрутер', 'Rekruter')}</span><b>${esc(ism(v.rek))}</b></div><div><span>${L('Зарплата (оклад)', 'Maosh (oklad)')}</span><b>${som(v.oklad)}</b></div><div><span>${L('Мест', 'O‘rinlar')}</span><b>${bandV(v)} / ${v.soni}</b></div><div><span>${L('Открыта', 'Ochilgan')}</span><b>${sana(v.ochildi)} · ${kunN(ochiqKun(v))}</b></div><div><span>${L('Гарантия', 'Kafolat')}</span><b>${kunN(c.kafolat)}</b></div>${pk ? `<div><span>${L('Гонорар за кандидата', 'Bir nomzod uchun haq')}</span><b>${som(haqK(v))}</b></div><div><span>${L('Условия', 'Shartlar')}</span><b>${v.fiks ? L('фикс. сумма за человека', 'bir kishi uchun qat’iy summa') : c.stavka + '% ' + L('оклада', 'okladdan')} · ${L('аванс', 'avans')} ${v.avansF}%</b></div>` : ''}</div></div>`;
+	let vorB = '';
+	if (voronkaKorar()) {
+		const vn = nomV(v).filter(n => OCHIQ_B.includes(n.bosqich));
+		vorB = `<div class="k"><div class="kb"><h2>${L('Воронка по вакансии', 'Vakansiya voronkasi')}</h2><span class="ost">${L('в работе', 'ishda')}: ${vn.length} · ${L('отказов', 'rad')}: ${nomV(v).filter(n => n.bosqich === 'rad').length}</span></div>${gor(OCHIQ_B.map(b => [Lo(BOSQ[b]), nomV(v).filter(n => n.bosqich === b).length]), n => n)}<div class="ry" style="margin-top:12px">${sortD(vn, 'oxirgi', 1).sort((a, b) => OCHIQ_B.indexOf(b.bosqich) - OCHIQ_B.indexOf(a.bosqich)).map(n => nKarta(n)).join('') || bosh_yoq(L('Кандидатов в работе нет.', 'Ishdagi nomzod yo‘q.'))}</div></div>`;
+	}
+	const ishB = `<div class="k"><div class="kb"><h2>${L('Вышли на работу и гарантия', 'Ishga chiqqanlar va kafolat')}</h2></div>${ishda.length ? `<div class="hq">${ishda.map(n => `<div><span>${voronkaKorar() ? `<a href="#/nomzodlar/${n.id}"><b>${enm(n.ism)}</b></a>` : `<b>${enm(n.ism)}</b>`}${n.kafolat ? ` <span class="b">${L('замена', 'almashtiruv')}</span>` : ''}<span class="ost">${L('выход', 'chiqish')} ${sana(n.chiqish)} · ${L('гарантия до', 'kafolat')} ${sana(kafTugash(n))}${n.ketdi ? ' · ' + L('ушёл', 'ketdi') + ' ' + sana(n.ketdi) : ''}</span></span><span><span class="b ${BOSQ_B[n.bosqich]}">${Lo(BOSQ[n.bosqich])}</span></span></div>`).join('')}</div>` : bosh_yoq(L('Пока никто не вышел.', 'Hali hech kim chiqmagan.'))}</div>`;
+	let pulB = '';
+	if (pk) {
+		pulB = `<div class="k"><div class="kb"><h2>${L('Статус оплаты', 'To‘lov holati')}</h2>${tolovBelgi(gl)}${kassir() && qoldiV(v) >= 1 ? `<div class="ong"><button class="t k a" type="button" data-a="tolov" data-t="v:${v.id}">${L('Принять оплату', 'To‘lov qabul qilish')}</button></div>` : ''}</div>
+${tbl([[L('Платёж', 'To‘lov')], [L('Срок', 'Muddat')], [L('Сумма', 'Summa'), 1], [L('Статус', 'Holat')]], gl.map(g => `<tr><td><b>${grafikNom(g)}</b></td>${td(L('Срок', 'Muddat'), sana(g.sana))}${td(L('Сумма', 'Summa'), som(g.summa), 1)}${td(L('Статус', 'Holat'), g.qol < 1 ? `<span class="b ya">${L('Оплачено', 'To‘landi')}</span>` : g.farq < 0 ? `<span class="b qi">${L('просрочено', 'kechikdi')} ${kunN(-g.farq)}</span>` : `<span class="b">${nisbiy(g.sana)}</span>`)}</tr>`))}
+<div class="jami"><div><span>${L('Начислено', 'Hisoblangan')}</span><b>${som(shartV(v))}</b></div><div><span>${L('Оплачено', 'To‘langan')}</span><b>${som(tolS(v))}</b></div><div class="kat"><span>${L('Остаток к оплате', 'To‘lanishi kerak')}</span><span>${som(qoldiV(v))}</span></div></div>
+<p class="yord" style="margin-top:8px">${L('Остаток по кандидату выставляется после выхода на работу. Замена по гарантии в счёт не включается.', 'Nomzod bo‘yicha qoldiq u ishga chiqqandan keyin hisoblanadi. Kafolat almashtiruvi hisobga kirmaydi.')}</p></div>`;
+		const xl = db.xarajat.filter(x => x.vak === v.id);
+		if (xl.length) pulB += `<div class="k"><div class="kb"><h2>${L('Расходы по вакансии', 'Vakansiya xarajatlari')}</h2><span class="ost">${som(yig(xl, x => x.summa))}</span></div>${tbl([[L('Дата', 'Sana')], [L('Статья', 'Modda')], [L('Сумма', 'Summa'), 1]], xl.map(x => `<tr><td><b>${sana(x.sana)}</b></td>${td(L('Статья', 'Modda'), esc(x.izoh ? Lo(x.izoh) : Lo(XTUR[x.tur])))}${td(L('Сумма', 'Summa'), som(x.summa), 1)}</tr>`))}</div>`;
+	}
+	const tarix = `<div class="k"><div class="kb"><h2>${L('История', 'Tarix')}</h2></div><div class="tarix">${v.voqea.map(q => `<div><time>${sana(q.sana)}</time><span>${esc(tarixV(q))}</span></div>`).join('')}</div></div>`;
+	return orqa('#/vakansiyalar', L('Вакансии', 'Vakansiyalar')) + boshq(`${v.id} · ${lavH(v)}`, `${esc(c.nom)} · ${esc(ism(v.rek))} · <span class="b ${VHOL_B[v.holat]}">${Lo(VHOL[v.holat])}</span>`, tug) + eslat + tr +
+		(vorB ? `<div class="qator2"><div>${vorB}</div><div>${ishB}${pulB}</div></div>` : `<div class="qator2"><div>${ishB}</div><div>${pulB}</div></div>`) + tarix;
+}
+
+/* ---------- Nomzodlar (voronka) ---------- */
+function vNomzodlar(y) {
+	const hamma = menN(db.nomzodlar), tab = y.tab;
+	const r = (tab ? hamma.filter(n => n.bosqich === tab) : hamma.filter(n => OCHIQ_B.includes(n.bosqich) || n.bosqich === 'chiqish')).slice()
+		.sort((a, b) => (tab ? 0 : BOSQ_T.indexOf(b.bosqich) - BOSQ_T.indexOf(a.bosqich)) || (a.oxirgi < b.oxirgi ? 1 : -1));
+	const ochiq = hamma.filter(n => OCHIQ_B.includes(n.bosqich) || n.bosqich === 'chiqish').length;
+	return boshq(L('Кандидаты', 'Nomzodlar'), L('Воронка: отклик → интервью → клиент → оффер → выход → испытательный срок', 'Voronka: javob → suhbat → mijoz → taklif → chiqish → sinov muddati'), `<button class="t a" type="button" data-a="yangiNomzod">${ik('qosh')}${L('Новый кандидат', 'Yangi nomzod')}</button>`) +
+		yorliq('#/nomzodlar', tab, [['', L('В работе', 'Ishda'), ochiq], ...BOSQ_T.map(b => [b, Lo(BOSQ[b]), hamma.filter(n => n.bosqich === b).length, b === 'javob']), ['ketdi', L('Ушли на испытательном', 'Sinovda ketgan'), hamma.filter(n => n.bosqich === 'ketdi').length, true], ['rad', Lo(BOSQ.rad), hamma.filter(n => n.bosqich === 'rad').length]]) +
+		izlash(L('Имя, должность, клиент или телефон', 'Ism, lavozim, mijoz yoki telefon')) +
+		`<div class="ry" data-ry>${r.map(n => nKarta(n)).join('') || bosh_yoq(L('На этом этапе кандидатов нет.', 'Bu bosqichda nomzod yo‘q.'))}</div>`;
+}
+function tarixN(q) {
+	switch (q.k) {
+		case 'javob': return L('Отклик получен', 'Javob keldi');
+		case 'b': return L('Этап: ', 'Bosqich: ') + Lo(BOSQ[q.b]).toLowerCase();
+		case 'rad': return `${Lo(RAD_KIM[q.kim])}: ${Lo(RAD_SABAB[q.s]).toLowerCase()}`;
+		case 'ketdi': return `${L('Ушёл на испытательном сроке', 'Sinov muddatida ketdi')}: ${Lo(KETDI_SABAB[q.s]).toLowerCase()}`;
+	}
+	return String(q.m || "");
+}
+function vNomzod(id) {
+	const n = topN(id);
+	if (!n || (ui.rol === 'rekruter' && topV(n.vak).rek !== ui.kim)) return orqa('#/nomzodlar', L('Кандидаты', 'Nomzodlar')) + bosh_yoq(L('Такого кандидата нет.', 'Bunday nomzod yo‘q.'));
+	const v = topV(n.vak), c = vakM(v);
+	let eslat = '';
+	if (n.bosqich === 'ketdi') eslat += `<div class="eslat ${n.kafolatda ? 'qi' : ''}">${ik('kafolat')}<div><b>${L('Ушёл', 'Ketdi')} ${sana(n.ketdi)}</b> — ${Lo(KETDI_SABAB[n.sabab]).toLowerCase()}. ${n.kafolatda ? L(`В пределах гарантии (до ${sana(kafTugash(n))}): по вакансии ${v.id} открыта замена.`, `Kafolat ichida (${sana(kafTugash(n))} gacha): ${v.id} vakansiyasida almashtirish ochildi.`) : L('Гарантия к этому времени закончилась.', 'Bu vaqtda kafolat tugagan edi.')}</div></div>`;
+	if (n.bosqich === 'sinov') eslat += `<div class="eslat ko">${ik('kafolat')}<div>${L(`Испытательный срок и гарантия до <b>${sana(kafTugash(n))}</b> (${nisbiy(kafTugash(n))}). Если кандидат уйдёт раньше — откроется замена без повторного счёта.`, `Sinov muddati va kafolat <b>${sana(kafTugash(n))}</b> gacha (${nisbiy(kafTugash(n))}). Nomzod oldinroq ketsa — qayta hisobsiz almashtirish ochiladi.`)}</div></div>`;
+	if (n.kafolat) eslat += `<div class="eslat">${ik('kafolat')}<div>${L('Кандидат найден как замена по гарантии — гонорар по нему не начисляется.', 'Nomzod kafolat bo‘yicha almashtirish sifatida topilgan — u uchun haq hisoblanmaydi.')}</div></div>`;
+	const st = n.bosqich === 'rad' || n.bosqich === 'ketdi' ? '' : `<div class="k">${qadam(BOSQ_T, BOSQ, n.bosqich)}</div>`;
+	const tr = `<div class="k"><div class="tr"><div><span>${L('Вакансия', 'Vakansiya')}</span><b><a href="#/vakansiyalar/${v.id}">${v.id} · ${lavH(v)}</a></b></div><div><span>${L('Клиент', 'Mijoz')}</span><b>${esc(c.nom)}</b></div><div><span>${L('Рекрутер', 'Rekruter')}</span><b>${esc(ism(v.rek))}</b></div><div><span>${L('Телефон', 'Telefon')}</span><b>${esc(n.tel)}</b></div><div><span>${L('Источник', 'Manba')}</span><b>${Lo(MANBA[n.manba])}</b></div><div><span>${['taklif', 'chiqish', 'sinov', 'otdi', 'ketdi'].includes(n.bosqich) ? L('Зарплата по офферу', 'Taklifdagi maosh') : L('Ожидания по зарплате', 'Kutilgan maosh')}</span><b>${n.maosh ? som(n.maosh) : '—'}</b></div><div><span>${L('Отклик', 'Javob')}</span><b>${sana(n.sana)}</b></div>${n.uchr ? `<div><span>${L('Интервью', 'Suhbat')}</span><b>${sana(n.uchr)}</b></div>` : ''}${n.chiqish ? `<div><span>${L('Выход на работу', 'Ishga chiqish')}</span><b>${sana(n.chiqish)}</b></div><div><span>${L('Гарантия до', 'Kafolat')}</span><b>${sana(kafTugash(n))}</b></div>` : ''}</div>${nAmal(n)}</div>`;
+	const tarix = `<div class="k"><div class="kb"><h2>${L('История', 'Tarix')}</h2></div><div class="tarix">${n.voqea.map(q => `<div><time>${sana(q.sana)}</time><span>${esc(tarixN(q))}</span></div>`).join('')}</div></div>`;
+	return orqa('#/nomzodlar', L('Кандидаты', 'Nomzodlar')) + boshq(`${enm(n.ism)}`, `${n.id} · ${nBelgi(n)}`) + st + eslat + tr + tarix;
+}
+
+/* ---------- Mijozlar ---------- */
+function vMijozlar(y) {
+	let hamma = db.mijozlar;
+	if (ui.rol === 'kadr') hamma = hamma.filter(c => c.kadr);
+	const tab = ui.rol === 'kadr' ? '' : y.tab;
+	const r = tab === 'kadr' ? hamma.filter(c => c.kadr) : tab === 'kech' ? hamma.filter(c => kechikkan(mijGrafik(c)).length) : hamma;
+	const tabs = [['', L('Все', 'Hammasi'), hamma.length], ['kadr', Lo(XIZ.kadr), hamma.filter(c => c.kadr).length]];
+	if (pulKorar()) tabs.push(['kech', L('Просрочена оплата', 'To‘lov kechikkan'), hamma.filter(c => kechikkan(mijGrafik(c)).length).length, true]);
+	return boshq(L('Клиенты', 'Mijozlar'), ui.rol === 'kadr' ? L('Компании на кадровом сопровождении', 'Kadr xizmatidagi kompaniyalar') : L('Компании-заказчики: подбор персонала и кадровое делопроизводство', 'Buyurtmachi kompaniyalar: xodim tanlash va kadr ish yuritish')) +
+		(ui.rol === 'kadr' ? '' : yorliq('#/mijozlar', tab, tabs)) + izlash(L('Компания, отрасль или контакт', 'Kompaniya, soha yoki vakil')) +
+		`<div class="ry" data-ry>${r.map(mKarta).join('') || bosh_yoq(L('Клиентов нет.', 'Mijoz yo‘q.'))}</div>`;
+}
+function vMijoz(id) {
+	const c = topM(id);
+	if (!c || (ui.rol === 'kadr' && !c.kadr)) return orqa('#/mijozlar', L('Клиенты', 'Mijozlar')) + bosh_yoq(L('Такого клиента нет.', 'Bunday mijoz yo‘q.'));
+	const pk = pulKorar(), vl = menV(vakMij(c)), gl = mijGrafik(c);
+	const tr = `<div class="k"><div class="tr"><div><span>${L('Контактное лицо', 'Vakil')}</span><b>${enm(c.vakil)}</b></div><div><span>${L('Должность', 'Lavozim')}</span><b>${esc(Lo(c.vlav))}</b></div><div><span>${L('Телефон', 'Telefon')}</span><b>${esc(c.tel)}</b></div><div><span>${L('Услуги', 'Xizmatlar')}</span><b>${(c.kadr ? ['podbor', 'kadr'] : ['podbor']).map(k => Lo(XIZ[k])).join(', ')}</b></div>${ui.rol !== 'kadr' ? `<div><span>${L('Гарантия на кандидата', 'Nomzodga kafolat')}</span><b>${kunN(c.kafolat)}</b></div>` : ''}${pk ? `<div><span>${L('Гонорар за подбор', 'Tanlash haqi')}</span><b>${c.stavka}% ${L('оклада', 'okladdan')}</b></div><div><span>${L('Аванс', 'Avans')}</span><b>${c.avansF}%</b></div>` : ''}${c.kadr ? `<div><span>${L('Сотрудников на сопровождении', 'Kadr xizmatidagi xodimlar')}</span><b>${c.kadr.xodim}</b></div>${pk ? `<div><span>${L('Абонплата в месяц', 'Oylik abonent to‘lov')}</span><b>${som(c.kadr.oylik)}</b></div>` : ''}` : ''}</div></div>`;
+	const vakB = ui.rol === 'kadr' ? '' : `<div class="k"><div class="kb"><h2>${L('Вакансии', 'Vakansiyalar')}</h2><span class="ost">${L('в работе', 'ishda')}: ${vl.filter(faolV).length} · ${L('закрыто', 'yopilgan')}: ${vl.filter(v => v.holat === 'yopildi').length}</span></div><div class="ry">${sortD(vl, 'ochildi', 1).sort((a, b) => (a.holat === 'yopildi') - (b.holat === 'yopildi')).map(vKarta).join('') || bosh_yoq(L('Вакансий нет.', 'Vakansiya yo‘q.'))}</div></div>`;
+	const hl = db.kadr.filter(h => h.mijoz === c.id);
+	const kadrB = c.kadr && kadrKorar() ? `<div class="k"><div class="kb"><h2>${L('Кадровые задачи', 'Kadr vazifalari')}</h2><span class="ost">${L('открыто', 'ochiq')}: ${hl.filter(h => h.holat === 'ochiq').length}</span></div><div class="ry">${sortD(hl.filter(h => h.holat === 'ochiq'), 'muddat').map(hKarta).join('') || bosh_yoq(L('Открытых задач нет.', 'Ochiq vazifa yo‘q.'))}</div></div>` : '';
+	let pulB = '';
+	if (pk) {
+		const kut = gl.filter(g => g.qol >= 1);
+		pulB = `<div class="k"><div class="kb"><h2>${L('Статус оплаты', 'To‘lov holati')}</h2>${tolovBelgi(gl)}${kassir() && kut.length ? `<div class="ong"><button class="t k a" type="button" data-a="tolov" data-t="m:${c.id}">${L('Принять оплату', 'To‘lov qabul qilish')}</button></div>` : ''}</div>${kut.length ? tbl([[L('Платёж', 'To‘lov')], [L('Срок', 'Muddat')], [L('К оплате', 'To‘lanadi'), 1], [L('Статус', 'Holat')]], sortD(kut, 'sana').map(g => `<tr${g.v ? ` data-h="#/vakansiyalar/${g.v}" class="bos"` : ''}><td><b>${g.v ? g.v + ' · ' : ''}${grafikNom(g)}</b></td>${td(L('Срок', 'Muddat'), sana(g.sana))}${td(L('К оплате', 'To‘lanadi'), som(g.qol), 1)}${td(L('Статус', 'Holat'), g.farq < 0 ? `<span class="b qi">${L('просрочено', 'kechikdi')} ${kunN(-g.farq)}</span>` : `<span class="b">${nisbiy(g.sana)}</span>`)}</tr>`)) : bosh_yoq(L('Всё оплачено.', 'Hammasi to‘langan.'))}
+<div class="jami"><div><span>${L('Начислено (за 3 месяца и по вакансиям)', 'Hisoblangan (3 oy va vakansiyalar)')}</span><b>${som(yig(gl, g => g.summa))}</b></div><div class="kat"><span>${L('Ожидается', 'Kutilmoqda')}</span><span>${som(kutilmoqda(gl))}</span></div></div></div>`;
+		const m = oylar()[0], q = oyHisob(m).mij.find(x => x.c.id === c.id);
+		pulB += `<div class="k"><div class="kb"><h2>${L('Прибыль', 'Foyda')}: ${oyNom(m).toLowerCase()}</h2></div><div class="hq"><div><span>${L('Подбор', 'Xodim tanlash')}<span class="ost">${L('вышли на работу', 'ishga chiqdi')}: ${q.ish.length}</span></span><span>${som(q.podbor)}</span></div><div><span>${L('Кадровое сопровождение', 'Kadr xizmati')}</span><span>${som(q.kadr)}</span></div><div><span>${L('Прямые расходы (реклама, тесты)', 'To‘g‘ridan-to‘g‘ri xarajat (reklama, test)')}</span><span>−${som(q.tog)}</span></div><div><span>${L('Премии рекрутеров', 'Rekruterlar bonusi')}</span><span>−${som(q.bon)}</span></div><div class="kat"><span>${L('Прибыль по клиенту', 'Mijoz foydasi')}</span><span>${som(q.foyda)}</span></div></div></div>`;
+	}
+	return orqa('#/mijozlar', L('Клиенты', 'Mijozlar')) + boshq(esc(c.nom), esc(Lo(c.soha))) + tr + `<div class="qator2"><div>${vakB}${kadrB}</div><div>${pulB}</div></div>`;
+}
+
+/* ---------- Kadr hujjatlari ---------- */
+function vKadr(y) {
+	const tab = y.tab, ochiq = db.kadr.filter(h => h.holat === 'ochiq');
+	const yaqin = ochiq.filter(h => hFarq(h) <= 14);
+	const r = tab === 'kech' ? ochiq.filter(h => hHol(h) === 'kech') : tab === 'ochiq' ? ochiq : tab === 'tayyor' ? sortD(db.kadr.filter(h => h.holat === 'bajarildi'), 'bajarildi', 1) : yaqin;
+	const sinov = ochiq.filter(h => h.tur === 'sinov');
+	return boshq(L('Кадровые документы', 'Kadr hujjatlari'), L('Приказы, договоры и сроки по сотрудникам клиентов на кадровом сопровождении', 'Kadr xizmatidagi mijozlar xodimlari bo‘yicha buyruqlar, shartnomalar va muddatlar'), kadrKorar() ? `<button class="t a" type="button" data-a="yangiVazifa">${ik('qosh')}${L('Новая задача', 'Yangi vazifa')}</button>` : '') +
+		`<div class="kpi">${kpi(L('Просрочено', 'Muddati o‘tgan'), ochiq.filter(h => hHol(h) === 'kech').length, L('задач', 'vazifa'), L('нужно сделать сегодня', 'bugun bajarish kerak'), ochiq.some(h => hHol(h) === 'kech') ? 'yom' : 'yax', '#/kadr?kech')}${kpi(L('Срок в 3 дня', '3 kun ichida'), ochiq.filter(h => hHol(h) === 'yaqin').length, L('задач', 'vazifa'), '', '', '#/kadr')}${kpi(L('Открыто всего', 'Jami ochiq'), ochiq.length, L('задач', 'vazifa'), `${L('итоги испытательного срока', 'sinov yakunlari')}: ${sinov.length}`, '', '#/kadr?ochiq')}${kpi(L('Сотрудников на сопровождении', 'Kadr xizmatidagi xodimlar'), yig(db.mijozlar.filter(c => c.kadr), c => c.kadr.xodim), L('чел.', 'kishi'), `${db.mijozlar.filter(c => c.kadr).length} ${L('компании', 'kompaniya')}`, '', '#/mijozlar')}</div>` +
+		yorliq('#/kadr', tab, [['', L('Ближайшие 14 дней', 'Yaqin 14 kun'), yaqin.length], ['kech', Lo(HHOL.kech), ochiq.filter(h => hHol(h) === 'kech').length, true], ['ochiq', L('Все открытые', 'Hamma ochiq'), ochiq.length], ['tayyor', Lo(HHOL.tayyor), db.kadr.filter(h => h.holat === 'bajarildi').length]]) +
+		izlash(L('Компания, сотрудник или документ', 'Kompaniya, xodim yoki hujjat')) +
+		`<div class="ry" data-ry>${(tab === 'tayyor' ? r : sortD(r, 'muddat')).map(hKarta).join('') || bosh_yoq(L('Задач нет.', 'Vazifa yo‘q.'))}</div>` +
+		`<p class="yord" style="margin-top:12px">${L('Когда рекрутер отмечает выход кандидата у клиента на кадровом сопровождении, задачи «Приказ о приёме», «Регистрация в ЕНСТ» и «Итог испытательного срока» создаются сами.', 'Rekruter kadr xizmatidagi mijozda nomzod ishga chiqqanini belgilasa, «Qabul buyrug‘i», «my.mehnat.uz da ro‘yxat» va «Sinov yakuni» vazifalari o‘zi ochiladi.')}</p>`;
+}
+
+/* ---------- To'lovlar ---------- */
+function vTolovlar(y) {
+	const tab = y.tab, gl = hammaGrafik(), kut = sortD(gl.filter(g => g.qol >= 1), 'sana'), kech = kechikkan(gl), m = oylar()[0], h = oyHisob(m);
+	let ich = '';
+	const gQator = g => { const c = topM(g.mijoz); return `<tr data-h="${g.v ? '#/vakansiyalar/' + g.v : '#/mijozlar/' + c.id}" class="bos"><td><b>${esc(c.nom)}</b><div class="yord">${g.v ? g.v + ' · ' : ''}${grafikNom(g)}</div></td>${td(L('Срок', 'Muddat'), sana(g.sana))}${td(L('К оплате', 'To‘lanadi'), som(g.qol), 1)}${td(L('Статус', 'Holat'), g.farq < 0 ? `<span class="b qi">${L('просрочено', 'kechikdi')} ${kunN(-g.farq)}</span>` : `<span class="b">${nisbiy(g.sana)}</span>`)}<td class="r">${kassir() ? `<button class="t k" type="button" data-a="tolov" data-t="${g.v ? 'v:' + g.v : 'k:' + c.id + ':' + g.oy}">${L('Принять', 'Qabul qilish')}</button>` : ''}</td></tr>`; };
+	const gB = [[L('Клиент', 'Mijoz')], [L('Срок', 'Muddat')], [L('К оплате', 'To‘lanadi'), 1], [L('Статус', 'Holat')], ['', 1]];
+	if (tab === 'kirim') {
+		const k = harakatlar().filter(x => x.kir);
+		ich = `<div class="k"><div class="kb"><h2>${L('Поступления', 'Tushumlar')}</h2>${csvT('kirim')}</div>${tbl([[L('Дата', 'Sana')], [L('Платёж', 'To‘lov')], [L('Сумма', 'Summa'), 1]], k.map(x => `<tr${x.h ? ` data-h="${x.h}" class="bos"` : ''}><td><b>${sana(x.sana)}</b></td>${td(L('Платёж', 'To‘lov'), esc(x.m))}${td(L('Сумма', 'Summa'), som(x.kir), 1)}</tr>`))}</div>`;
+	} else if (tab === 'xarajat') {
+		ich = `<div class="k"><div class="kb"><h2>${L('Расходы', 'Xarajatlar')}</h2><div class="ong">${kassir() ? `<button class="t k a" type="button" data-a="yangiXarajat">${ik('qosh')}${L('Добавить расход', 'Xarajat qo‘shish')}</button>` : ''}</div></div>${tbl([[L('Дата', 'Sana')], [L('Статья', 'Modda')], [L('Вакансия', 'Vakansiya')], [L('Сумма', 'Summa'), 1]], db.xarajat.filter(x => x.sana <= db.bugun).map(x => `<tr${x.vak ? ` data-h="#/vakansiyalar/${x.vak}" class="bos"` : ''}><td><b>${sana(x.sana)}</b></td>${td(L('Статья', 'Modda'), `${Lo(XTUR[x.tur])}${x.izoh ? `<div class="yord">${esc(Lo(x.izoh))}</div>` : ''}`)}${td(L('Вакансия', 'Vakansiya'), x.vak ? x.vak + ' · ' + esc(vakM(topV(x.vak)).nom) : L('общий', 'umumiy'))}${td(L('Сумма', 'Summa'), som(x.summa), 1)}</tr>`))}<p class="yord" style="margin-top:8px">${L('Зарплата и премии рекрутеров выплачиваются 5-го числа за прошлый месяц и видны в отчёте.', 'Maosh va rekruter bonuslari keyingi oyning 5-sanasida to‘lanadi va hisobotda ko‘rinadi.')}</p></div>`;
+	} else {
+		const r = tab === 'kech' ? sortD(kech, 'sana') : kut;
+		ich = `<div class="k"><div class="kb"><h2>${tab === 'kech' ? L('Просроченные платежи', 'Muddati o‘tgan to‘lovlar') : L('Ожидаемые платежи клиентов', 'Mijozlardan kutilayotgan to‘lovlar')}</h2>${csvT('tolovlar')}</div>${r.length ? tbl(gB, r.map(gQator)) : bosh_yoq(L('Платежей нет.', 'To‘lov yo‘q.'))}<p class="yord" style="margin-top:8px">${L('Аванс — при открытии вакансии; остаток — через 5 дней после выхода кандидата; абонплата за кадровое сопровождение — до 10-го числа.', 'Avans — vakansiya ochilganda; qoldiq — nomzod chiqqandan 5 kun keyin; kadr xizmati abonent to‘lovi — oyning 10-sanasigacha.')}</p></div>`;
+	}
+	return boshq(L('Оплаты', 'To‘lovlar'), L('Авансы, остатки после выхода кандидатов, абонплата за кадры, расходы и касса', 'Avanslar, nomzod chiqqandan keyingi qoldiqlar, kadr abonent to‘lovi, xarajatlar va kassa')) +
+		`<div class="kpi">${kpiSom(L('Ожидается всего', 'Jami kutilmoqda'), kutilmoqda(kut), `${kut.length} ${L('платежей', 'ta to‘lov')}`, '', '#/tolovlar')}${kpiSom(L('Просрочено', 'Muddati o‘tgan'), kutilmoqda(kech), `${new Set(kech.map(g => g.mijoz)).size} ${L('клиентов', 'mijoz')}`, kech.length ? 'yom' : 'yax', '#/tolovlar?kech')}${kpiSom(`${L('Поступило', 'Tushdi')}: ${oyNom(m).toLowerCase()}`, h.kirim, `${L('расходы', 'chiqim')} ${mlnS(h.chiqim)}`, '', '#/tolovlar?kirim')}${kpiSom(L('Касса и счёт (остаток)', 'Kassa va hisob (qoldiq)'), kassa(), L('все поступления минус все расходы', 'barcha tushum minus barcha chiqim'), kassa() >= 0 ? 'yax' : 'yom')}</div>` +
+		yorliq('#/tolovlar', tab, [['', L('Ожидается', 'Kutilmoqda'), kut.length], ['kech', L('Просрочено', 'Muddati o‘tgan'), kech.length, true], ['kirim', L('Поступления', 'Tushumlar')], ['xarajat', L('Расходы', 'Xarajatlar')]]) + ich;
+}
+
+/* ---------- Rekruterlar ---------- */
+function vRekruterlar(y) {
+	const ol = oylar(), m = ol.includes(y.tab) ? y.tab : ol[0], h = oyHisob(m);
+	const q = rekruterlar().map(x => ({ x, s: rekStat(x.id, m), u: rekStat(x.id), f: h.rek.find(r => r.x.id === x.id) }));
+	const st = (y2, v) => `<div><span>${y2}</span><b>${v}</b></div>`;
+	return boshq(L('Рекрутеры', 'Rekruterlar'), L('Загрузка сейчас и результат за месяц: интервью, офферы, выходы, гарантия и прибыль', 'Hozirgi yuklama va oylik natija: suhbatlar, takliflar, chiqishlar, kafolat va foyda'), csvT('rekruterlar', m)) +
+		yorliq('#/rekruterlar', m === ol[0] ? '' : m, ol.map((k, i) => [i ? k : '', oyNom(k)])) +
+		`<div class="k"><div class="kb"><h2>${L('Загрузка сейчас', 'Hozirgi yuklama')}</h2><span class="ost">${L('норма', 'me’yor')}: ${db.norma} ${L('свободных мест в работе', 'ishdagi bo‘sh o‘rin')}</span></div>${gor(q.map(r => [esc(ism(r.x.id)), Math.round(r.s.yuklama), r.s.yuklama > 100 ? 'qi' : r.s.yuklama >= 80 ? 'sa' : 'ya']), n => n + '%')}</div>
+<div class="turlar">${q.map(r => `<div class="k"><div class="kb"><h2>${esc(ism(r.x.id))}</h2><span class="b ${r.s.yuklama > 100 ? 'qi' : r.s.yuklama >= 80 ? 'sa' : 'ya'}">${L('загрузка', 'yuklama')} ${foiz(r.s.yuklama)}</span></div><div class="tr">${st(L('Вакансий в работе', 'Ishdagi vakansiya'), r.s.vak)}${st(L('Свободных мест', 'Bo‘sh o‘rin'), r.s.orinlar)}${st(L('Кандидатов в воронке', 'Voronkadagi nomzod'), r.s.voronka)}${st(L('Отклики за месяц', 'Oylik javoblar'), r.s.javob)}${st(L('Интервью', 'Suhbatlar'), r.s.suhbat)}${st(L('Отправлено клиенту', 'Mijozga yuborilgan'), r.s.mijoz)}${st(L('Офферы', 'Takliflar'), r.s.taklif)}${st(L('Вышли на работу', 'Ishga chiqdi'), r.s.chiqdi)}${st(L('Конверсия отклик → выход', 'Javobdan chiqishgacha'), foiz(r.s.konv))}${st(L('Средний срок закрытия (3 мес.)', 'O‘rtacha yopish muddati'), r.u.yopish ? kunN(r.u.yopish) : '—')}${st(L('Ушли на испытательном (замены)', 'Sinovda ketgan (almashtirish)'), r.s.ketdi)}${st(L('На испытательном сроке', 'Sinov muddatida'), r.s.kafolatda)}</div>
+<div class="hq" style="margin-top:12px"><div><span>${L('Гонорар по выходам', 'Chiqishlar bo‘yicha haq')}</span><span>${som(r.f.tushum)}</span></div><div><span>${L('Расходы по вакансиям', 'Vakansiya xarajatlari')}</span><span>−${som(r.f.tog)}</span></div><div><span>${L('Премия', 'Bonus')} (${db.bonusF}%)</span><span>−${som(r.f.bon)}</span></div><div><span>${L('Зарплата', 'Maosh')}</span><span>−${som(r.f.maosh)}</span></div><div class="kat"><span>${L('Прибыль рекрутера', 'Rekruter foydasi')}</span><span style="color:${r.f.foyda < 0 ? 'var(--red)' : 'inherit'}">${som(r.f.foyda)}</span></div></div></div>`).join('')}</div>
+<p class="yord">${L('Гонорар считается в месяц выхода кандидата на работу. Замена по гарантии гонорара и премии не даёт.', 'Haq nomzod ishga chiqqan oyda hisoblanadi. Kafolat almashtiruvi haq ham, bonus ham bermaydi.')}</p>`;
+}
+
+/* ---------- Oylik hisobot ---------- */
+function vHisobot(y) {
+	const ol = oylar(), m = ol.includes(y.tab) ? y.tab : ol[0], h = oyHisob(m), eski = ol.indexOf(m) < 2 ? oyHisob(ol[ol.indexOf(m) + 1]) : null;
+	const farq = (a, b) => b == null ? '' : `${a >= b ? '+' : ''}${mln(a - b)} ${L('к прошлому месяцу', 'o‘tgan oyga')}`;
+	const xq = [...Object.keys(XTUR).filter(k => h.tarkib[k]).map(k => [Lo(XTUR[k]), h.tarkib[k]]), [L('Зарплата сотрудников', 'Xodimlar maoshi'), h.maosh], [L('Премии рекрутеров', 'Rekruterlar bonusi'), h.bon]];
+	return boshq(L('Отчёт за месяц', 'Oylik hisobot'), `${oyNom(m)} · ${L('выручка по выходам кандидатов и абонплате, расходы, прибыль по клиентам и рекрутерам', 'nomzodlar chiqishi va abonent to‘lov bo‘yicha tushum, xarajat, mijozlar va rekruterlar foydasi')}`) +
+		yorliq('#/hisobot', m === ol[0] ? '' : m, ol.map((k, i) => [i ? k : '', oyNom(k)])) +
+		`<div class="kpi">${kpiSom(L('Выручка', 'Tushum'), h.tushum, farq(h.tushum, eski && eski.tushum), '', '')}${kpiSom(L('Расходы', 'Xarajat'), h.xarajat, farq(h.xarajat, eski && eski.xarajat), '', '')}${kpiSom(L('Чистая прибыль', 'Sof foyda'), h.sof, h.tushum ? L('рентабельность ', 'rentabellik ') + foiz(h.sof / h.tushum * 100) : '', h.sof >= 0 ? 'yax' : 'yom', '')}${kpi(L('Вышли на работу', 'Ishga chiqdi'), h.ish.length, L('чел.', 'kishi'), `${L('поступило в кассу', 'kassaga tushdi')} ${mlnS(h.kirim)}`, '', '')}</div>
+<div class="qator2"><div class="k"><div class="kb"><h2>${L('Выручка', 'Tushum')}</h2></div><div class="hq"><div><span>${L('Подбор персонала', 'Xodim tanlash')}<span class="ost">${h.ish.length} ${L('выходов на работу', 'ishga chiqish')}</span></span><span>${som(h.podbor)}</span></div><div><span>${L('Кадровое делопроизводство', 'Kadr ish yuritish')}<span class="ost">${h.mij.filter(q => q.kadr).length} ${L('клиента, абонплата', 'mijoz, abonent to‘lov')}</span></span><span>${som(h.kadr)}</span></div><div class="kat"><span>${L('Итого выручка', 'Jami tushum')}</span><span>${som(h.tushum)}</span></div></div></div>
+<div class="k"><div class="kb"><h2>${L('Расходы по статьям', 'Moddalar bo‘yicha xarajat')}</h2></div>${gor(xq, mlnS)}<div class="jami"><div class="kat"><span>${L('Итого расходы', 'Jami xarajat')}</span><span>${som(h.xarajat)}</span></div></div></div></div>
+<div class="k"><div class="kb"><h2>${L('Прибыль по клиентам', 'Mijozlar bo‘yicha foyda')}</h2>${csvT('mijozlar', m)}</div>${tbl([[L('Клиент', 'Mijoz')], [L('Выходы', 'Chiqish'), 1], [L('Подбор', 'Tanlash'), 1], [L('Кадры', 'Kadr'), 1], [L('Прямые расходы', 'To‘g‘ri xarajat'), 1], [L('Премии', 'Bonus'), 1], [L('Прибыль', 'Foyda'), 1]], sortD(h.mij, 'foyda', 1).map(q => `<tr data-h="#/mijozlar/${q.c.id}" class="bos"><td><b>${esc(q.c.nom)}</b></td>${td(L('Выходы', 'Chiqish'), q.ish.length, 1)}${td(L('Подбор', 'Tanlash'), som(q.podbor), 1)}${td(L('Кадры', 'Kadr'), som(q.kadr), 1)}${td(L('Прямые расходы', 'To‘g‘ri xarajat'), som(q.tog), 1)}${td(L('Премии', 'Bonus'), som(q.bon), 1)}${td(L('Прибыль', 'Foyda'), `<b style="color:${q.foyda < 0 ? 'var(--red)' : 'inherit'}">${som(q.foyda)}</b>`, 1)}</tr>`))}
+<div class="jami"><div><span>${L('Прибыль по клиентам', 'Mijozlar foydasi')}</span><b>${som(yig(h.mij, q => q.foyda))}</b></div><div><span>${L('Общие расходы (зарплата, офис)', 'Umumiy xarajat (maosh, ofis)')}</span><b>−${som(h.umumiy)}</b></div><div class="kat"><span>${L('Чистая прибыль', 'Sof foyda')}</span><span>${som(h.sof)}</span></div></div></div>
+<div class="k"><div class="kb"><h2>${L('Прибыль по рекрутерам', 'Rekruterlar bo‘yicha foyda')}</h2>${csvT('rekruterlar', m)}</div>${tbl([[L('Рекрутер', 'Rekruter')], [L('Выходы', 'Chiqish'), 1], [L('Гонорар', 'Haq'), 1], [L('Расходы', 'Xarajat'), 1], [L('Премия', 'Bonus'), 1], [L('Зарплата', 'Maosh'), 1], [L('Прибыль', 'Foyda'), 1]], h.rek.map(q => `<tr${NAV[ui.rol].includes('rekruterlar') ? ' data-h="#/rekruterlar" class="bos"' : ''}><td><b>${esc(ism(q.x.id))}</b></td>${td(L('Выходы', 'Chiqish'), q.ish.length, 1)}${td(L('Гонорар', 'Haq'), som(q.tushum), 1)}${td(L('Расходы', 'Xarajat'), som(q.tog), 1)}${td(L('Премия', 'Bonus'), som(q.bon), 1)}${td(L('Зарплата', 'Maosh'), som(q.maosh), 1)}${td(L('Прибыль', 'Foyda'), `<b style="color:${q.foyda < 0 ? 'var(--red)' : 'inherit'}">${som(q.foyda)}</b>`, 1)}</tr>`))}</div>
+<div class="k"><div class="kb"><h2>${L('Выходы на работу', 'Ishga chiqqanlar')}: ${oyNom(m).toLowerCase()}</h2>${csvT('chiqishlar', m)}</div>${h.ish.length ? tbl([[L('Кандидат', 'Nomzod')], [L('Вакансия', 'Vakansiya')], [L('Выход', 'Chiqish')], [L('Гонорар', 'Haq'), 1]], sortD(h.ish, 'chiqish').map(n => { const v = topV(n.vak); return `<tr data-h="#/vakansiyalar/${v.id}" class="bos"><td><b>${enm(n.ism)}</b></td>${td(L('Вакансия', 'Vakansiya'), `${lavH(v)} · ${esc(vakM(v).nom)}`)}${td(L('Выход', 'Chiqish'), sana(n.chiqish))}${td(L('Гонорар', 'Haq'), som(haqK(v)), 1)}</tr>`; })) : bosh_yoq(L('В этом месяце выходов нет.', 'Bu oyda chiqish yo‘q.'))}</div>
+<p class="yord">${L('Выручка — в месяц выхода кандидата (по замене по гарантии — 0) и абонплата за месяц. Касса — фактические поступления и выплаты, см. «Оплаты».', 'Tushum — nomzod chiqqan oyda (kafolat almashtiruvi — 0) va oylik abonent to‘lov. Kassa — haqiqiy tushum va to‘lovlar, «To‘lovlar» bo‘limida.')}</p>`;
+}
+
+/* ---------- CSV ---------- */
+function csvQatorlar(tur, m) {
+	const h = m ? oyHisob(m) : null;
+	if (tur === 'mijozlar') return [[L('Клиент', 'Mijoz'), L('Выходы', 'Chiqish'), L('Подбор', 'Tanlash'), L('Кадры', 'Kadr'), L('Прямые расходы', 'To‘g‘ri xarajat'), L('Премии', 'Bonus'), L('Прибыль', 'Foyda')], ...h.mij.map(q => [q.c.nom, q.ish.length, q.podbor, q.kadr, q.tog, q.bon, q.foyda]), [L('Общие расходы', 'Umumiy xarajat'), '', '', '', h.umumiy, '', -h.umumiy], [L('Чистая прибыль', 'Sof foyda'), h.ish.length, h.podbor, h.kadr, h.tog + h.umumiy, h.bon, h.sof]];
+	if (tur === 'rekruterlar') return [[L('Рекрутер', 'Rekruter'), L('Вышли', 'Chiqdi'), L('Интервью', 'Suhbat'), L('Офферы', 'Taklif'), L('Гонорар', 'Haq'), L('Расходы', 'Xarajat'), L('Премия', 'Bonus'), L('Зарплата', 'Maosh'), L('Прибыль', 'Foyda')], ...h.rek.map(q => { const s = rekStat(q.x.id, m); return [ism(q.x.id), q.ish.length, s.suhbat, s.taklif, q.tushum, q.tog, q.bon, q.maosh, q.foyda]; })];
+	if (tur === 'chiqishlar') return [[L('Кандидат', 'Nomzod'), L('Должность', 'Lavozim'), L('Клиент', 'Mijoz'), L('Рекрутер', 'Rekruter'), L('Выход', 'Chiqish'), L('Гарантия до', 'Kafolat'), L('Гонорар', 'Haq')], ...sortD(h.ish, 'chiqish').map(n => { const v = topV(n.vak); return [nm(n.ism), Lo(v.lav), vakM(v).nom, ism(v.rek), sana(n.chiqish), sana(kafTugash(n)), haqK(v)]; })];
+	if (tur === 'tolovlar') return [[L('Клиент', 'Mijoz'), L('Вакансия', 'Vakansiya'), L('Платёж', 'To‘lov'), L('Срок', 'Muddat'), L('К оплате', 'To‘lanadi'), L('Просрочено, дн.', 'Kechikish, kun')], ...sortD(hammaGrafik().filter(g => g.qol >= 1), 'sana').map(g => [topM(g.mijoz).nom, g.v || '', g.n === 'avans' ? L('Аванс', 'Avans') : g.n === 'kadr' ? L('Абонплата ', 'Abonent to‘lov ') + g.oy : L('Остаток: ', 'Qoldiq: ') + nm(topN(g.nom).ism), sana(g.sana), g.qol, g.farq < 0 ? -g.farq : 0])];
+	if (tur === 'kirim') return [[L('Дата', 'Sana'), L('Платёж', 'To‘lov'), L('Сумма', 'Summa')], ...harakatlar().filter(x => x.kir).map(x => [sana(x.sana), x.m, x.kir])];
+	return [];
+}
+
+/* ===== ilova3.js ===== */
+/* 3-qism: oynalar, amallar (holatni o'zgartiradi), chizish va ishga tushirish. */
+
+function xabar(m) {
+	const el = $('#xabar'); el.innerHTML = `<div class="xabar" role="status">${esc(m)}</div>`;
+	clearTimeout(xabar.t); xabar.t = setTimeout(() => { el.innerHTML = ''; }, 3800);
+}
+function oyna(sarlavha, ich, o) {
+	o = o || {};
+	const el = $('#oyna');
+	el.innerHTML = `<div class="parda"><form class="oyna" role="dialog" aria-modal="true" aria-label="${esc(sarlavha)}" ${o.forma ? `data-f="${o.forma}"` : 'data-bosh'}><header><h2>${esc(sarlavha)}</h2><button type="button" data-a="yop" aria-label="${L('Закрыть', 'Yopish')}">${ik('yop')}</button></header><div class="ich">${ich}</div>${o.forma ? `<footer><button type="button" class="t" data-a="yop">${L('Отмена', 'Bekor qilish')}</button><button class="t a" type="submit">${o.tugma || L('Сохранить', 'Saqlash')}</button></footer>` : ''}</form></div>`;
+	const b = el.querySelector('.ich input:not([type=hidden]),.ich select,.ich textarea,.ich a'); if (b) b.focus();
+}
+const yop = () => { $('#oyna').innerHTML = ''; };
+function yangila(m) { saqla(); yop(); chiz(); if (m) xabar(m); }
+const son = v => { const n = parseFloat(String(v == null ? '' : v).replace(/[\s  ]/g, '').replace(',', '.')); return isNaN(n) ? 0 : n; };
+const may = (yorliq, ich, yord) => `<label class="may"><span>${yorliq}</span>${ich}${yord ? `<span class="yord">${yord}</span>` : ''}</label>`;
+const tanla = (nom, opt, joriy, qosh) => `<select class="in" name="${nom}" ${qosh || ''}>${opt.map(([v, n]) => `<option value="${esc(v)}" ${String(v) === String(joriy) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+const raqamIn = (nom, qiymat, qosh) => `<input class="in" name="${nom}" inputmode="numeric" value="${esc(qiymat)}" ${qosh || 'required'}>`;
+const matnIn = (nom, qiymat, qosh) => `<input class="in" name="${nom}" value="${esc(qiymat || '')}" ${qosh || 'required'}>`;
+const sanaIn = (nom, iso) => `<input class="in" type="date" name="${nom}" value="${iso}" required>`;
+const isoTek = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? s : null;
+const yashirin = (k, v) => `<input type="hidden" name="${k}" value="${esc(v)}">`;
+const nVoqea = (n, q) => { n.voqea.unshift(Object.assign({ sana: db.bugun }, q)); n.oxirgi = db.bugun; };
+const nomzodSarlavha = n => { const v = topV(n.vak); return `<p class="yord" style="margin-bottom:10px">${enm(n.ism)} · ${lavH(v)} · ${esc(vakM(v).nom)}</p>`; };
+function bosqichga(n, b) { n.bosqich = b; nVoqea(n, { k: 'b', b }); }
+function vakHolat(v) { // o'rinlar to'lsa yopiladi, bo'shasa qayta ochiladi
+	if (v.holat === 'pauza') return;
+	if (bandV(v) >= v.soni && v.holat !== 'yopildi') { v.holat = 'yopildi'; v.yopildi = db.bugun; v.voqea.unshift({ sana: db.bugun, k: 'yopildi' }); }
+	else if (bandV(v) < v.soni && v.holat === 'yopildi') { v.holat = 'ochiq'; v.yopildi = null; }
+}
+const yangiH = () => 'H-' + (++db.sanoq.H);
+function kadrVazifa(c, xodim, tur, muddat, nomzod) { db.kadr.push({ id: yangiH(), mijoz: c.id, xodim, tur, muddat, holat: 'ochiq', bajarildi: null, nomzod: nomzod || null, izoh: null }); }
+
+/* ---------- Tugma amallari ---------- */
+const AMAL = {
+	til(d) { ui.til = d.t === 'uz' ? 'uz' : 'ru'; saqla(); yop(); chiz(); },
+	rolTanla(d) { ui.tanlov = d.r; ui.pinXato = false; chiz(); },
+	rolOrqa() { ui.tanlov = null; ui.pinXato = false; chiz(); },
+	chiqish() { ui.rol = null; ui.kim = null; ui.tanlov = null; ui.oxirgiYol = ''; saqla(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* fayldan ochilganda */ } yop(); chiz(); window.scrollTo(0, 0); },
+	qayta() { oyna(L('Начать демо заново', 'Namunani boshidan boshlash'), `<p>${L('Изменения, внесённые в демо, удалятся, всё вернётся к исходному виду.', 'Namunada kiritilgan o‘zgarishlar o‘chadi va hammasi dastlabki holatiga qaytadi.')}</p>`, { forma: 'qayta', tugma: L('Начать заново', 'Boshidan boshlash') }); },
+	yop() { yop(); },
+	yana() { oyna(L('Разделы', 'Bo‘limlar'), `<nav class="et">${NAV[ui.rol].slice(4).map(k => { const b = BOLIM[k]; return `<a href="${b.h}"><span class="nuq ko">${ik(b.i)}</span><span><b>${Lo(b.n)}</b></span><span class="uq">${ik('ong')}</span></a>`; }).join('')}</nav>`); },
+
+	/* Vakansiyalar */
+	yangiVak() {
+		oyna(L('Новая вакансия', 'Yangi vakansiya'), `${may(L('Клиент', 'Mijoz'), tanla('mijoz', db.mijozlar.map(c => [c.id, c.nom]), 'c1'))}${may(L('Должность', 'Lavozim'), matnIn('lav', '', `required placeholder="${L('Например: Бухгалтер', 'Masalan: Buxgalter')}"`))}<div class="may2">${may(L('Оклад в месяц, сум', 'Oylik oklad, so‘m'), raqamIn('oklad', '8 000 000'))}${may(L('Сколько мест', 'Necha o‘rin'), raqamIn('soni', '1'))}${may(L('Рекрутер', 'Rekruter'), tanla('rek', rekruterlar().map(x => [x.id, ism(x.id)]), 'k1'))}${may(L('Фикс. гонорар за человека', 'Bir kishi uchun qat’iy haq'), raqamIn('fiks', '', `placeholder="${L('пусто — % от оклада', 'bo‘sh — okladdan %')}"`))}</div><p class="yord">${L('Гонорар по договору клиента (% от оклада), аванс и гарантия подставятся сами. Для массового подбора укажите фиксированную сумму.', 'Haq mijoz shartnomasi bo‘yicha (okladdan %), avans va kafolat o‘zi qo‘yiladi. Ommaviy tanlov uchun qat’iy summani yozing.')}</p>`, { forma: 'vak', tugma: L('Открыть вакансию', 'Vakansiyani ochish') });
+	},
+	vakPauza(d) { const v = topV(d.id); if (!v) return; v.holat = 'pauza'; v.voqea.unshift({ sana: db.bugun, k: 'pauza' }); yangila(`${v.id}: ${L('на паузе', 'to‘xtatildi')}.`); },
+	vakDavom(d) { const v = topV(d.id); if (!v) return; v.holat = 'ochiq'; v.voqea.unshift({ sana: db.bugun, k: 'davom' }); vakHolat(v); yangila(`${v.id}: ${L('работа возобновлена', 'ish davom ettirildi')}.`); },
+
+	/* Nomzodlar */
+	yangiNomzod(d) {
+		const vl = menV(db.vakansiyalar).filter(v => v.holat !== 'yopildi');
+		if (!vl.length) { xabar(L('Нет вакансий в работе.', 'Ishdagi vakansiya yo‘q.')); return; }
+		oyna(L('Новый кандидат', 'Yangi nomzod'), `${may(L('Фамилия и имя', 'Familiya va ism'), matnIn('ism', '', `required placeholder="${L('Например: Каримов Азиз', 'Masalan: Karimov Aziz')}"`))}${may(L('Вакансия', 'Vakansiya'), tanla('vak', vl.map(v => [v.id, `${v.id} · ${Lo(v.lav)} · ${vakM(v).nom}`]), d.v || vl[0].id))}<div class="may2">${may(L('Телефон', 'Telefon'), matnIn('tel', '+998 ', 'required inputmode="tel"'))}${may(L('Источник', 'Manba'), tanla('manba', Object.keys(MANBA).map(k => [k, Lo(MANBA[k])]), 'hh'))}</div>${may(L('Ожидания по зарплате, сум', 'Kutilgan maosh, so‘m'), raqamIn('maosh', '', 'placeholder="0"'))}`, { forma: 'nomzod', tugma: L('Добавить', 'Qo‘shish') });
+	},
+	suhbatga(d) { const n = topN(d.id); oyna(L('Интервью с рекрутером', 'Rekruter suhbati'), `${yashirin('id', n.id)}${nomzodSarlavha(n)}${may(L('Дата интервью', 'Suhbat sanasi'), sanaIn('sana', kunQosh(db.bugun, 1)))}`, { forma: 'suhbat', tugma: L('Пригласить', 'Chaqirish') }); },
+	mijozga(d) { const n = topN(d.id); oyna(L('Отправить кандидата клиенту', 'Nomzodni mijozga yuborish'), `${yashirin('id', n.id)}${nomzodSarlavha(n)}${may(L('Дата интервью у клиента', 'Mijoz suhbati sanasi'), sanaIn('sana', kunQosh(db.bugun, 2)))}<p class="yord">${L('Резюме и отзыв рекрутера уходят контактному лицу клиента:', 'Rezyume va rekruter fikri mijoz vakiliga yuboriladi:')} ${enm(vakM(topV(n.vak)).vakil)}.</p>`, { forma: 'mijozga', tugma: L('Отправить', 'Yuborish') }); },
+	taklif(d) { const n = topN(d.id), v = topV(n.vak); oyna(L('Оффер от клиента', 'Mijoz taklifi'), `${yashirin('id', n.id)}${nomzodSarlavha(n)}${may(L('Зарплата по офферу, сум', 'Taklifdagi maosh, so‘m'), raqamIn('maosh', guruhla(v.oklad)))}`, { forma: 'taklif', tugma: L('Сохранить оффер', 'Taklifni saqlash') }); },
+	chiqishBelgila(d) {
+		const n = topN(d.id), v = topV(n.vak), kaf = kafKut(v) > 0;
+		oyna(L('Оффер принят', 'Taklif qabul qilindi'), `${yashirin('id', n.id)}${nomzodSarlavha(n)}${may(L('Дата выхода на работу', 'Ishga chiqish sanasi'), sanaIn('sana', kunQosh(db.bugun, 7)))}${kaf ? `<div class="eslat ko">${ik('kafolat')}<div>${L('Это замена по гарантии: гонорар и премия по кандидату не начисляются.', 'Bu kafolat bo‘yicha almashtirish: nomzod uchun haq va bonus hisoblanmaydi.')}</div></div>` : ''}${vakM(v).kadr ? `<p class="yord">${L('Клиент на кадровом сопровождении — задачи «Приказ о приёме» и «Регистрация в ЕНСТ» появятся у специалиста по кадрам.', 'Mijoz kadr xizmatida — «Qabul buyrug‘i» va «my.mehnat.uz da ro‘yxat» vazifalari kadr mas’ulida paydo bo‘ladi.')}</p>` : ''}`, { forma: 'chiqish', tugma: L('Назначить выход', 'Chiqishni belgilash') });
+	},
+	chiqdi(d) {
+		const n = topN(d.id), v = topV(n.vak), c = vakM(v);
+		if (!n || n.bosqich !== 'chiqish') return;
+		if (kunFarq(n.chiqish) > 0) { xabar(L('Дата выхода ещё не наступила.', 'Chiqish sanasi hali kelmagan.')); return; }
+		bosqichga(n, 'sinov'); v.voqea.unshift({ sana: db.bugun, k: 'chiqdi', n: n.id }); vakHolat(v);
+		if (c.kadr && !db.kadr.some(h => h.nomzod === n.id && h.tur === 'sinov')) kadrVazifa(c, n.ism, 'sinov', kafTugash(n), n.id);
+		yangila(`${nm(n.ism)}: ${L('вышел на работу', 'ishga chiqdi')}. ${L('Гарантия до', 'Kafolat')} ${sana(kafTugash(n))}.${!n.kafolat && pulKorar() ? ' ' + L('Остаток к оплате: ', 'To‘lanadigan qoldiq: ') + som(haqK(v) - avansK(v)) + '.' : ''}`);
+	},
+	otdi(d) { const n = topN(d.id); if (!n || n.bosqich !== 'sinov') return; bosqichga(n, 'otdi'); yangila(`${nm(n.ism)}: ${L('прошёл испытательный срок, гарантия закрыта', 'sinovdan o‘tdi, kafolat yopildi')}.`); },
+	ketdi(d) { const n = topN(d.id); oyna(L('Ушёл на испытательном сроке', 'Sinov muddatida ketdi'), `${yashirin('id', n.id)}${nomzodSarlavha(n)}${may(L('Причина', 'Sabab'), tanla('sabab', KETDI_SABAB.map((x, i) => [i, Lo(x)]), 0))}<p class="yord">${kunFarq(kafTugash(n)) >= 0 ? L(`Гарантия до ${sana(kafTugash(n))} — по вакансии откроется замена, повторный счёт клиенту не выставляется.`, `Kafolat ${sana(kafTugash(n))} gacha — vakansiyada almashtirish ochiladi, mijozga qayta hisob chiqarilmaydi.`) : L('Гарантия уже закончилась.', 'Kafolat tugagan.')}</p>`, { forma: 'ketdi', tugma: L('Сохранить', 'Saqlash') }); },
+	rad(d) { const n = topN(d.id); const kim = n.bosqich === 'chiqish' || n.bosqich === 'taklif' ? 'nomzod' : n.bosqich === 'mijoz' ? 'mijoz' : 'agentlik'; oyna(L('Отказ', 'Rad etish'), `${yashirin('id', n.id)}${nomzodSarlavha(n)}${may(L('Кто отказал', 'Kim rad etdi'), tanla('kim', Object.keys(RAD_KIM).map(k => [k, Lo(RAD_KIM[k])]), kim))}${may(L('Причина', 'Sabab'), tanla('sabab', RAD_SABAB.map((x, i) => [i, Lo(x)]), kim === 'mijoz' ? 3 : kim === 'nomzod' ? 2 : 0))}<p class="yord">${L('Причины отказов видны в отчёте по рекрутерам и помогают точнее отбирать кандидатов.', 'Rad sabablari rekruterlar hisobotida ko‘rinadi va nomzodni aniqroq saralashga yordam beradi.')}</p>`, { forma: 'rad', tugma: L('Сохранить', 'Saqlash') }); },
+
+	/* Kadr */
+	hujjatTayyor(d) { const h = topH(d.id); if (!h || h.holat !== 'ochiq') return; h.holat = 'bajarildi'; h.bajarildi = db.bugun; yangila(`${ktNom(h)}: ${L('выполнено', 'bajarildi')}.`); },
+	yangiVazifa() {
+		const kl = db.mijozlar.filter(c => c.kadr);
+		oyna(L('Новая кадровая задача', 'Yangi kadr vazifasi'), `${may(L('Клиент', 'Mijoz'), tanla('mijoz', kl.map(c => [c.id, c.nom]), kl[0].id))}${may(L('Документ', 'Hujjat'), tanla('tur', Object.keys(KTUR).map(k => [k, Lo(KTUR[k]).replace('{Y}', keyingiYil())]), 'tatil'))}${may(L('Сотрудник', 'Xodim'), matnIn('xodim', '', `placeholder="${L('пусто — все сотрудники', 'bo‘sh — barcha xodimlar')}"`))}${may(L('Срок', 'Muddat'), sanaIn('muddat', kunQosh(db.bugun, 7)))}`, { forma: 'vazifa', tugma: L('Добавить', 'Qo‘shish') });
+	},
+
+	/* To'lovlar */
+	tolov(d) {
+		const [tur, a, b] = String(d.t || '').split(':');
+		let opt = [];
+		const qosh = (c, g) => {
+			if (g.qol < 1) return;
+			if (g.v) { const v = topV(g.v); opt.push(['v:' + v.id, `${v.id} · ${Lo(v.lav)} — ${L('к оплате', 'to‘lanadi')} ${som(qoldiV(v))}`, qoldiV(v)]); }
+			else opt.push(['k:' + c.id + ':' + g.oy, `${L('Абонплата за ', 'Abonent to‘lov: ')}${oyNom(g.oy).toLowerCase()} · ${som(g.qol)}`, g.qol]);
+		};
+		let c;
+		if (tur === 'v') { const v = topV(a); if (!v) return; c = vakM(v); for (const g of grafikV(v)) qosh(c, g); }
+		else { c = topM(a); if (!c) return; for (const g of sortD(mijGrafik(c), 'sana')) qosh(c, g); }
+		const seen = new Set(); opt = opt.filter(o => !seen.has(o[0]) && seen.add(o[0]));
+		if (!opt.length) { xabar(L('Всё оплачено.', 'Hammasi to‘langan.')); return; }
+		const tanlangan = tur === 'k' ? 'k:' + a + ':' + b : opt[0][0];
+		const qol = (opt.find(o => o[0] === tanlangan) || opt[0])[2];
+		oyna(`${L('Оплата', 'To‘lov')}: ${c.nom}`, `${may(L('За что', 'Nima uchun'), tanla('kim', opt.map(o => [o[0], o[1]]), tanlangan))}<div class="may2">${may(L('Сумма, сум', 'Summa, so‘m'), raqamIn('summa', guruhla(qol)))}${may(L('Способ', 'Usul'), tanla('usul', Object.keys(USUL).map(k => [k, Lo(USUL[k])]), 'bank'))}</div><p class="yord">${L('По вакансии оплата закрывает сначала аванс, затем остатки по вышедшим кандидатам.', 'Vakansiya bo‘yicha to‘lov avval avansni, keyin chiqqan nomzodlar qoldig‘ini yopadi.')}</p>`, { forma: 'tolov', tugma: L('Принять оплату', 'To‘lovni qabul qilish') });
+	},
+	yangiXarajat() {
+		const vl = db.vakansiyalar.filter(v => v.holat !== 'yopildi');
+		oyna(L('Новый расход', 'Yangi xarajat'), `<div class="may2">${may(L('Статья', 'Modda'), tanla('tur', Object.keys(XTUR).map(k => [k, Lo(XTUR[k])]), 'reklama'))}${may(L('Сумма, сум', 'Summa, so‘m'), raqamIn('summa', ''))}</div>${may(L('Вакансия', 'Vakansiya'), tanla('vak', [['', L('— общий расход —', '— umumiy xarajat —')], ...vl.map(v => [v.id, `${v.id} · ${Lo(v.lav)} · ${vakM(v).nom}`])], ''))}${may(L('Комментарий', 'Izoh'), matnIn('izoh', '', 'placeholder=""'))}`, { forma: 'xarajat', tugma: L('Добавить', 'Qo‘shish') });
+	},
+	csv(d) {
+		const q = csvQatorlar(d.h, d.m);
+		if (!q.length) return;
+		const matn = '﻿' + q.map(r => r.map(x => { const s = String(x == null ? '' : x); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(';')).join('\r\n');
+		const url = URL.createObjectURL(new Blob([matn], { type: 'text/csv;charset=utf-8' }));
+		const a = document.createElement('a'); a.href = url; a.download = `abramyan_${d.h}${d.m ? '_' + d.m : ''}.csv`; document.body.appendChild(a); a.click(); a.remove();
+		setTimeout(() => URL.revokeObjectURL(url), 1500);
+		xabar(L('Файл для Excel сохранён.', 'Excel uchun fayl saqlandi.'));
+	},
+};
+
+/* ---------- Formalar ---------- */
+const FORMA = {
+	pin(d) {
+		const x = topXo(KIMLAR[ui.tanlov]);
+		if (!x || String(d.pin || '').trim() !== x.pin) { ui.pinXato = true; chiz(); return; }
+		ui.rol = ui.tanlov; ui.kim = x.id; ui.tanlov = null; ui.pinXato = false; ui.oxirgiYol = ''; saqla();
+		if (location.hash === boshSahifa()) chiz(); else location.hash = boshSahifa();
+	},
+	qayta() { db = Malumot.urug(new Date()); ui.oxirgiYol = ''; yangila(L('Демо начато заново.', 'Namuna boshidan boshlandi.')); },
+	vak(d) {
+		const c = topM(d.mijoz), lav = String(d.lav || '').trim(), oklad = Math.round(son(d.oklad)), soni = Math.round(son(d.soni)), fiks = Math.round(son(d.fiks));
+		if (!c || !lav || oklad <= 0 || soni < 1 || soni > 50 || !topXo(d.rek)) { xabar(L('Заполните должность, оклад и число мест.', 'Lavozim, oklad va o‘rinlar sonini kiriting.')); return; }
+		const v = { id: 'V-' + (++db.sanoq.V), mijoz: c.id, lav: { ru: lav, uz: lav }, oklad, soni, fiks: fiks > 0 ? fiks : 0, avansF: c.avansF, rek: d.rek, ochildi: db.bugun, holat: 'ochiq', yopildi: null, tol: [], voqea: [{ sana: db.bugun, k: 'ochildi' }] };
+		db.vakansiyalar.push(v);
+		saqla(); yop(); location.hash = '#/vakansiyalar/' + v.id; chiz();
+		xabar(`${v.id}: ${L('вакансия открыта. Аванс к оплате: ', 'vakansiya ochildi. Avans: ')}${som(avansK(v) * v.soni)}.`);
+	},
+	nomzod(d) {
+		const v = topV(d.vak), ism2 = String(d.ism || '').trim(), tel = String(d.tel || '').trim();
+		if (!v || ism2.length < 3 || tel.replace(/\D/g, '').length < 9) { xabar(L('Укажите имя и телефон кандидата.', 'Nomzod ismi va telefonini kiriting.')); return; }
+		if (ui.rol === 'rekruter' && v.rek !== ui.kim) return;
+		const n = { id: 'N-' + (++db.sanoq.N), ism: ism2, tel, vak: v.id, manba: MANBA[d.manba] ? d.manba : 'hh', bosqich: 'javob', sana: db.bugun, oxirgi: db.bugun, uchr: null, maosh: Math.round(son(d.maosh)), chiqish: null, ketdi: null, kafolatda: false, kafolat: false, radKim: null, sabab: null, voqea: [{ sana: db.bugun, k: 'javob' }] };
+		db.nomzodlar.push(n);
+		yangila(`${n.id}: ${nm(n.ism)} — ${L('добавлен в воронку', 'voronkaga qo‘shildi')}.`);
+	},
+	suhbat(d) { const n = topN(d.id), s = isoTek(d.sana); if (!n || n.bosqich !== 'javob' || !s) return; n.uchr = s; bosqichga(n, 'suhbat'); yangila(`${nm(n.ism)}: ${L('интервью', 'suhbat')} ${sana(s)}.`); },
+	mijozga(d) { const n = topN(d.id), s = isoTek(d.sana); if (!n || n.bosqich !== 'suhbat' || !s) return; n.uchr = s; bosqichga(n, 'mijoz'); yangila(`${nm(n.ism)}: ${L('отправлен клиенту, интервью', 'mijozga yuborildi, suhbat')} ${sana(s)}.`); },
+	taklif(d) { const n = topN(d.id), m = Math.round(son(d.maosh)); if (!n || n.bosqich !== 'mijoz') return; if (m <= 0) { xabar(L('Укажите зарплату.', 'Maoshni kiriting.')); return; } n.maosh = m; n.uchr = null; bosqichga(n, 'taklif'); yangila(`${nm(n.ism)}: ${L('оффер', 'taklif')} ${som(m)}.`); },
+	chiqish(d) {
+		const n = topN(d.id), s = isoTek(d.sana); if (!n || n.bosqich !== 'taklif' || !s) return;
+		const v = topV(n.vak), c = vakM(v);
+		if (!bosV(v)) { xabar(L('Все места по вакансии уже заняты.', 'Vakansiyadagi hamma o‘rinlar band.')); return; }
+		if (kunFarq(s) < -30) { xabar(L('Дата выхода слишком давняя.', 'Chiqish sanasi juda eski.')); return; }
+		n.kafolat = kafKut(v) > 0; n.chiqish = s; bosqichga(n, 'chiqish'); vakHolat(v);
+		if (c.kadr) { kadrVazifa(c, n.ism, 'qabul', s, n.id); kadrVazifa(c, n.ism, 'enst', ishKun(s, 5), n.id); }
+		yangila(`${nm(n.ism)}: ${L('выход', 'chiqish')} ${sana(s)}.${n.kafolat ? ' ' + L('Замена по гарантии.', 'Kafolat almashtiruvi.') : ''}`);
+	},
+	ketdi(d) {
+		const n = topN(d.id); if (!n || n.bosqich !== 'sinov') return;
+		const v = topV(n.vak), c = vakM(v), s = Math.max(0, Math.min(KETDI_SABAB.length - 1, Math.round(son(d.sabab))));
+		n.bosqich = 'ketdi'; n.ketdi = db.bugun; n.sabab = s; n.kafolatda = db.bugun <= kafTugash(n); nVoqea(n, { k: 'ketdi', s });
+		if (n.kafolatda) v.voqea.unshift({ sana: db.bugun, k: 'kafolat', n: n.id });
+		vakHolat(v);
+		if (c.kadr) { kadrVazifa(c, n.ism, 'boshatish', db.bugun, n.id); const t = db.kadr.find(h => h.nomzod === n.id && h.tur === 'sinov' && h.holat === 'ochiq'); if (t) { t.holat = 'bajarildi'; t.bajarildi = db.bugun; } }
+		yangila(n.kafolatda ? `${v.id}: ${L('открыта замена по гарантии.', 'kafolat bo‘yicha almashtirish ochildi.')}` : `${nm(n.ism)}: ${L('ушёл, гарантия уже закончилась.', 'ketdi, kafolat tugagan.')}`);
+	},
+	rad(d) {
+		const n = topN(d.id); if (!n || !OCHIQ_B.concat(['chiqish']).includes(n.bosqich)) return;
+		const v = topV(n.vak), kim = RAD_KIM[d.kim] ? d.kim : 'agentlik', s = Math.max(0, Math.min(RAD_SABAB.length - 1, Math.round(son(d.sabab))));
+		const oldin = n.bosqich; n.bosqich = 'rad'; n.radKim = kim; n.sabab = s; n.uchr = null; nVoqea(n, { k: 'rad', kim, s, b: oldin });
+		if (oldin === 'chiqish') { n.chiqish = null; n.kafolat = false; vakHolat(v); }
+		yangila(`${nm(n.ism)}: ${Lo(RAD_KIM[kim]).toLowerCase()}.`);
+	},
+	vazifa(d) {
+		const c = topM(d.mijoz), s = isoTek(d.muddat);
+		if (!c || !c.kadr || !KTUR[d.tur] || !s) { xabar(L('Выберите клиента, документ и срок.', 'Mijoz, hujjat va muddatni tanlang.')); return; }
+		kadrVazifa(c, String(d.xodim || '').trim() || null, d.tur, s);
+		yangila(L('Задача добавлена.', 'Vazifa qo‘shildi.'));
+	},
+	tolov(d) {
+		const s = Math.round(son(d.summa)), [tur, a, b] = String(d.kim || '').split(':'), usul = USUL[d.usul] ? d.usul : 'bank';
+		if (s <= 0) { xabar(L('Укажите сумму.', 'Summani kiriting.')); return; }
+		if (tur === 'v') {
+			const v = topV(a); if (!v) return;
+			if (s > qoldiV(v) + 0.5) { xabar(`${L('Сумма больше остатка', 'Summa qoldiqdan katta')}: ${som(qoldiV(v))}.`); return; }
+			const birinchi = grafikV(v).find(g => g.qol >= 1);
+			v.tol.push({ sana: db.bugun, summa: s, usul, tur: birinchi && birinchi.n === 'avans' ? 'avans' : 'qoldiq' }); v.voqea.unshift({ sana: db.bugun, k: 'tolov', s });
+			yangila(`${L('Оплата принята', 'To‘lov qabul qilindi')}: ${som(s)}. ${L('Остаток по вакансии', 'Vakansiya qoldig‘i')}: ${som(qoldiV(v))}.`);
+		} else if (tur === 'k') {
+			const c = topM(a), g = c && kadrGrafik(c).find(x => x.oy === b); if (!g) return;
+			if (s > g.qol + 0.5) { xabar(`${L('Сумма больше остатка', 'Summa qoldiqdan katta')}: ${som(g.qol)}.`); return; }
+			c.ktol.push({ sana: db.bugun, summa: s, oy: b, usul });
+			yangila(`${L('Абонплата принята', 'Abonent to‘lov qabul qilindi')}: ${c.nom}, ${som(s)}.`);
+		}
+	},
+	xarajat(d) {
+		const s = Math.round(son(d.summa)); if (s <= 0 || !XTUR[d.tur]) { xabar(L('Укажите сумму.', 'Summani kiriting.')); return; }
+		const iz = String(d.izoh || '').trim();
+		db.xarajat.unshift({ id: 'X-' + (++db.sanoq.X), sana: db.bugun, tur: d.tur, summa: s, vak: topV(d.vak) ? d.vak : null, izoh: iz ? { ru: iz, uz: iz } : null });
+		yangila(`${L('Расход добавлен', 'Xarajat qo‘shildi')}: ${som(s)}.`);
+	},
+};
+
+/* ---------- Chizish ---------- */
+function chiz() {
+	const root = $('#ilova');
+	document.documentElement.lang = ui.til === 'uz' ? 'uz' : 'ru';
+	const nomla = s => { document.title = BREND + ' — ' + s; };
+	if (!ui.rol || !ROL[ui.rol]) { ui.rol = null; root.innerHTML = kirishHTML(); nomla(L('система управления (демо)', 'boshqaruv tizimi (namuna)')); const p = $('#pin'); if (p) p.focus(); return; }
+	const y = yol();
+	if (!RUXSAT[ui.rol].includes(y.bol)) { if (location.hash !== boshSahifa()) { location.replace(boshSahifa()); return; } }
+	let ich = '';
+	switch (y.bol) {
+		case 'panel': ich = vPanel(); break;
+		case 'ishim': ich = vIshim(); break;
+		case 'vakansiyalar': ich = y.arg ? vVakansiya(y.arg) : vVakansiyalar(y); break;
+		case 'nomzodlar': ich = y.arg ? vNomzod(y.arg) : vNomzodlar(y); break;
+		case 'mijozlar': ich = y.arg ? vMijoz(y.arg) : vMijozlar(y); break;
+		case 'kadr': ich = vKadr(y); break;
+		case 'tolovlar': ich = vTolovlar(y); break;
+		case 'rekruterlar': ich = vRekruterlar(y); break;
+		case 'hisobot': ich = vHisobot(y); break;
+		default: ich = bosh_yoq(L('Такой страницы нет.', 'Bunday sahifa yo‘q.'));
+	}
+	root.innerHTML = qobiq(ich, y);
+	nomla((BOLIM[y.bol] ? Lo(BOLIM[y.bol].n) : '') + L(' (демо)', ' (namuna)'));
+	if (location.hash !== ui.oxirgiYol) { window.scrollTo(0, 0); ui.oxirgiYol = location.hash; }
+}
+
+/* ---------- Hodisalar ---------- */
+document.addEventListener('click', e => {
+	const t = e.target.closest('[data-a]');
+	if (t) { if (t.disabled) return; const f = AMAL[t.dataset.a]; if (f) { e.preventDefault(); f(t.dataset, t); } return; }
+	if (e.target.classList && e.target.classList.contains('parda')) { yop(); return; }
+	const tr = e.target.closest('tr[data-h]');
+	if (tr && !e.target.closest('a,button,input,select')) location.hash = tr.dataset.h;
+});
+document.addEventListener('submit', e => {
+	const f = e.target.closest('form');
+	if (!f) return; e.preventDefault();
+	if (!f.dataset.f) return;
+	const d = {}; new FormData(f).forEach((v, k) => { d[k] = v; });
+	const fn = FORMA[f.dataset.f]; if (fn) fn(d, f);
+});
+document.addEventListener('input', e => {
+	const t = e.target;
+	if (t.id === 'pin' && /^\d{4}$/.test(t.value) && t.form) { if (t.form.requestSubmit) t.form.requestSubmit(); return; }
+	if (!t.matches || !t.matches('[data-q]')) return;
+	const q = Til.qid(t.value.trim()), ry = document.querySelector('[data-ry]'); if (!ry) return;
+	let bor = 0;
+	ry.querySelectorAll('[data-s]').forEach(el => { const k = !q || el.dataset.s.includes(q); el.hidden = !k; if (k) bor++; });
+	let yoq = ry.parentElement.querySelector('[data-yoq]');
+	if (!bor && !yoq) { yoq = document.createElement('div'); yoq.className = 'bosh-yoq'; yoq.dataset.yoq = '1'; yoq.textContent = L('Ничего не найдено.', 'Hech narsa topilmadi.'); ry.parentElement.appendChild(yoq); }
+	if (yoq) yoq.hidden = bor > 0;
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#oyna').firstChild) yop(); });
+window.addEventListener('hashchange', () => { yop(); chiz(); });
+yukla();
+chiz();
+
+})();
+</script>
+</body>
+</html>
